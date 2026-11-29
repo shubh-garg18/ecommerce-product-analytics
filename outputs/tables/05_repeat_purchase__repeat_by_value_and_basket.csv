@@ -1,0 +1,5 @@
+value_half,basket_half,median_value,median_items,d30_eligible,d30_retained,d30_repeat_pct,avg_first_order_value,avg_first_order_items
+above-median value,above-median items,27.53,5.0,33153,6205,18.72,66.39,14.78
+above-median value,at/below-median items,27.53,5.0,12836,1646,12.82,52.52,3.07
+at/below-median value,above-median items,27.53,5.0,10470,1541,14.72,18.8,8.31
+at/below-median value,at/below-median items,27.53,5.0,35520,3756,10.57,14.5,2.75

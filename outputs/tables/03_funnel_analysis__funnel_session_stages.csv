@@ -1,0 +1,4 @@
+step,stage,sessions,pct_of_viewing_sessions,step_conversion_pct,dropped,step_drop_off_pct
+1,Viewed a product,4280999,100.0,,,
+2,Added to cart,788439,18.42,18.42,3492560.0,81.58
+3,Purchased,106517,2.49,13.51,681922.0,86.49

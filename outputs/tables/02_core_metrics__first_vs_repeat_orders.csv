@@ -1,0 +1,3 @@
+order_type,orders,revenue,orders_pct,revenue_pct,aov,median_order_value,items_per_order
+first_order,110518,4291238.14,70.04,67.6,38.83,27.08,7.69
+repeat_order,47275,2057029.56,29.96,32.4,43.51,34.09,9.23

@@ -1,0 +1,6 @@
+segment,customers,avg_first_order_value,d30_eligible,d30_retained,d30_repeat_pct,repeat_rate_in_window_pct
+1 item,13023,26.04,10515,903,8.59,12.2
+2-3 items,25956,21.64,21338,2313,10.84,16.38
+4-6 items,27377,28.77,22752,3160,13.89,21.16
+7-10 items,19624,39.77,16454,2689,16.34,25.37
+11+ items,24538,74.26,20920,4083,19.52,30.54

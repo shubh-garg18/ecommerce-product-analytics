@@ -1,0 +1,9 @@
+table_name,row_count
+mart.dim_date,152
+mart.dim_product,54566
+mart.fact_orders,157793
+mart.fact_order_items,1285983
+mart.dim_customer,1639358
+mart.fact_events,19583618
+raw.events,20692840
+stg.events,20692840

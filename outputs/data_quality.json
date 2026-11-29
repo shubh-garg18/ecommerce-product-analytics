@@ -1,0 +1,890 @@
+{
+  "table_row_counts": [
+    {
+      "table_name": "mart.dim_date",
+      "row_count": 152
+    },
+    {
+      "table_name": "mart.dim_product",
+      "row_count": 54566
+    },
+    {
+      "table_name": "mart.fact_orders",
+      "row_count": 157793
+    },
+    {
+      "table_name": "mart.fact_order_items",
+      "row_count": 1285983
+    },
+    {
+      "table_name": "mart.dim_customer",
+      "row_count": 1639358
+    },
+    {
+      "table_name": "mart.fact_events",
+      "row_count": 19583618
+    },
+    {
+      "table_name": "stg.events",
+      "row_count": 20692840
+    },
+    {
+      "table_name": "raw.events",
+      "row_count": 20692840
+    }
+  ],
+  "schema_columns": [
+    {
+      "table_name": "mart.agg_daily_funnel",
+      "column_name": "event_date",
+      "data_type": "date"
+    },
+    {
+      "table_name": "mart.agg_daily_funnel",
+      "column_name": "sessions",
+      "data_type": "bigint"
+    },
+    {
+      "table_name": "mart.agg_daily_funnel",
+      "column_name": "sessions_view",
+      "data_type": "bigint"
+    },
+    {
+      "table_name": "mart.agg_daily_funnel",
+      "column_name": "sessions_view_cart",
+      "data_type": "bigint"
+    },
+    {
+      "table_name": "mart.agg_daily_funnel",
+      "column_name": "sessions_view_cart_purchase",
+      "data_type": "bigint"
+    },
+    {
+      "table_name": "mart.agg_daily_funnel",
+      "column_name": "sessions_purchase",
+      "data_type": "bigint"
+    },
+    {
+      "table_name": "mart.agg_daily_funnel",
+      "column_name": "orders",
+      "data_type": "bigint"
+    },
+    {
+      "table_name": "mart.agg_daily_funnel",
+      "column_name": "revenue",
+      "data_type": "numeric"
+    },
+    {
+      "table_name": "mart.agg_daily_funnel",
+      "column_name": "purchasers",
+      "data_type": "bigint"
+    },
+    {
+      "table_name": "mart.customer_rfm",
+      "column_name": "user_id",
+      "data_type": "bigint"
+    },
+    {
+      "table_name": "mart.customer_rfm",
+      "column_name": "cohort_month",
+      "data_type": "date"
+    },
+    {
+      "table_name": "mart.customer_rfm",
+      "column_name": "recency_days",
+      "data_type": "numeric"
+    },
+    {
+      "table_name": "mart.customer_rfm",
+      "column_name": "frequency",
+      "data_type": "bigint"
+    },
+    {
+      "table_name": "mart.customer_rfm",
+      "column_name": "monetary",
+      "data_type": "numeric"
+    },
+    {
+      "table_name": "mart.customer_rfm",
+      "column_name": "r_score",
+      "data_type": "integer"
+    },
+    {
+      "table_name": "mart.customer_rfm",
+      "column_name": "f_score",
+      "data_type": "bigint"
+    },
+    {
+      "table_name": "mart.customer_rfm",
+      "column_name": "m_score",
+      "data_type": "integer"
+    },
+    {
+      "table_name": "mart.customer_rfm",
+      "column_name": "rfm_segment",
+      "data_type": "text"
+    },
+    {
+      "table_name": "mart.dim_customer",
+      "column_name": "user_id",
+      "data_type": "bigint"
+    },
+    {
+      "table_name": "mart.dim_customer",
+      "column_name": "first_seen_ts",
+      "data_type": "timestamp without time zone"
+    },
+    {
+      "table_name": "mart.dim_customer",
+      "column_name": "first_seen_month",
+      "data_type": "date"
+    },
+    {
+      "table_name": "mart.dim_customer",
+      "column_name": "last_seen_ts",
+      "data_type": "timestamp without time zone"
+    },
+    {
+      "table_name": "mart.dim_customer",
+      "column_name": "n_sessions",
+      "data_type": "bigint"
+    },
+    {
+      "table_name": "mart.dim_customer",
+      "column_name": "n_view_events",
+      "data_type": "bigint"
+    },
+    {
+      "table_name": "mart.dim_customer",
+      "column_name": "n_cart_events",
+      "data_type": "bigint"
+    },
+    {
+      "table_name": "mart.dim_customer",
+      "column_name": "is_customer",
+      "data_type": "boolean"
+    },
+    {
+      "table_name": "mart.dim_customer",
+      "column_name": "first_order_ts",
+      "data_type": "timestamp without time zone"
+    },
+    {
+      "table_name": "mart.dim_customer",
+      "column_name": "cohort_month",
+      "data_type": "date"
+    },
+    {
+      "table_name": "mart.dim_customer",
+      "column_name": "second_order_ts",
+      "data_type": "timestamp without time zone"
+    },
+    {
+      "table_name": "mart.dim_customer",
+      "column_name": "last_order_ts",
+      "data_type": "timestamp without time zone"
+    },
+    {
+      "table_name": "mart.dim_customer",
+      "column_name": "n_orders",
+      "data_type": "bigint"
+    },
+    {
+      "table_name": "mart.dim_customer",
+      "column_name": "total_revenue",
+      "data_type": "numeric"
+    },
+    {
+      "table_name": "mart.dim_customer",
+      "column_name": "first_order_value",
+      "data_type": "numeric"
+    },
+    {
+      "table_name": "mart.dim_customer",
+      "column_name": "first_order_items",
+      "data_type": "bigint"
+    },
+    {
+      "table_name": "mart.dim_customer",
+      "column_name": "recency_days",
+      "data_type": "numeric"
+    },
+    {
+      "table_name": "mart.dim_date",
+      "column_name": "date",
+      "data_type": "date"
+    },
+    {
+      "table_name": "mart.dim_date",
+      "column_name": "month_start",
+      "data_type": "date"
+    },
+    {
+      "table_name": "mart.dim_date",
+      "column_name": "year_month",
+      "data_type": "text"
+    },
+    {
+      "table_name": "mart.dim_date",
+      "column_name": "iso_year",
+      "data_type": "integer"
+    },
+    {
+      "table_name": "mart.dim_date",
+      "column_name": "iso_week",
+      "data_type": "integer"
+    },
+    {
+      "table_name": "mart.dim_date",
+      "column_name": "iso_dow",
+      "data_type": "integer"
+    },
+    {
+      "table_name": "mart.dim_date",
+      "column_name": "dow_name",
+      "data_type": "text"
+    },
+    {
+      "table_name": "mart.dim_date",
+      "column_name": "is_weekend",
+      "data_type": "boolean"
+    },
+    {
+      "table_name": "mart.dim_product",
+      "column_name": "product_id",
+      "data_type": "bigint"
+    },
+    {
+      "table_name": "mart.dim_product",
+      "column_name": "category_id",
+      "data_type": "bigint"
+    },
+    {
+      "table_name": "mart.dim_product",
+      "column_name": "category_code",
+      "data_type": "text"
+    },
+    {
+      "table_name": "mart.dim_product",
+      "column_name": "brand",
+      "data_type": "text"
+    },
+    {
+      "table_name": "mart.dim_product",
+      "column_name": "latest_price",
+      "data_type": "numeric"
+    },
+    {
+      "table_name": "mart.dim_product",
+      "column_name": "min_price",
+      "data_type": "numeric"
+    },
+    {
+      "table_name": "mart.dim_product",
+      "column_name": "max_price",
+      "data_type": "numeric"
+    },
+    {
+      "table_name": "mart.dim_product",
+      "column_name": "first_seen_ts",
+      "data_type": "timestamp without time zone"
+    },
+    {
+      "table_name": "mart.dim_product",
+      "column_name": "n_views",
+      "data_type": "bigint"
+    },
+    {
+      "table_name": "mart.dim_product",
+      "column_name": "n_carts",
+      "data_type": "bigint"
+    },
+    {
+      "table_name": "mart.dim_product",
+      "column_name": "n_purchases",
+      "data_type": "bigint"
+    },
+    {
+      "table_name": "mart.fact_events",
+      "column_name": "event_id",
+      "data_type": "bigint"
+    },
+    {
+      "table_name": "mart.fact_events",
+      "column_name": "event_ts",
+      "data_type": "timestamp without time zone"
+    },
+    {
+      "table_name": "mart.fact_events",
+      "column_name": "event_date",
+      "data_type": "date"
+    },
+    {
+      "table_name": "mart.fact_events",
+      "column_name": "event_type",
+      "data_type": "text"
+    },
+    {
+      "table_name": "mart.fact_events",
+      "column_name": "product_id",
+      "data_type": "bigint"
+    },
+    {
+      "table_name": "mart.fact_events",
+      "column_name": "category_id",
+      "data_type": "bigint"
+    },
+    {
+      "table_name": "mart.fact_events",
+      "column_name": "brand",
+      "data_type": "text"
+    },
+    {
+      "table_name": "mart.fact_events",
+      "column_name": "price",
+      "data_type": "numeric"
+    },
+    {
+      "table_name": "mart.fact_events",
+      "column_name": "user_id",
+      "data_type": "bigint"
+    },
+    {
+      "table_name": "mart.fact_events",
+      "column_name": "session_id",
+      "data_type": "text"
+    },
+    {
+      "table_name": "mart.fact_order_items",
+      "column_name": "order_id",
+      "data_type": "bigint"
+    },
+    {
+      "table_name": "mart.fact_order_items",
+      "column_name": "order_item_id",
+      "data_type": "bigint"
+    },
+    {
+      "table_name": "mart.fact_order_items",
+      "column_name": "user_id",
+      "data_type": "bigint"
+    },
+    {
+      "table_name": "mart.fact_order_items",
+      "column_name": "session_id",
+      "data_type": "text"
+    },
+    {
+      "table_name": "mart.fact_order_items",
+      "column_name": "order_ts",
+      "data_type": "timestamp without time zone"
+    },
+    {
+      "table_name": "mart.fact_order_items",
+      "column_name": "item_ts",
+      "data_type": "timestamp without time zone"
+    },
+    {
+      "table_name": "mart.fact_order_items",
+      "column_name": "product_id",
+      "data_type": "bigint"
+    },
+    {
+      "table_name": "mart.fact_order_items",
+      "column_name": "category_id",
+      "data_type": "bigint"
+    },
+    {
+      "table_name": "mart.fact_order_items",
+      "column_name": "brand",
+      "data_type": "text"
+    },
+    {
+      "table_name": "mart.fact_order_items",
+      "column_name": "item_value",
+      "data_type": "numeric"
+    },
+    {
+      "table_name": "mart.fact_orders",
+      "column_name": "order_id",
+      "data_type": "bigint"
+    },
+    {
+      "table_name": "mart.fact_orders",
+      "column_name": "user_id",
+      "data_type": "bigint"
+    },
+    {
+      "table_name": "mart.fact_orders",
+      "column_name": "session_id",
+      "data_type": "text"
+    },
+    {
+      "table_name": "mart.fact_orders",
+      "column_name": "order_ts",
+      "data_type": "timestamp without time zone"
+    },
+    {
+      "table_name": "mart.fact_orders",
+      "column_name": "order_date",
+      "data_type": "date"
+    },
+    {
+      "table_name": "mart.fact_orders",
+      "column_name": "order_month",
+      "data_type": "date"
+    },
+    {
+      "table_name": "mart.fact_orders",
+      "column_name": "n_items",
+      "data_type": "bigint"
+    },
+    {
+      "table_name": "mart.fact_orders",
+      "column_name": "n_products",
+      "data_type": "bigint"
+    },
+    {
+      "table_name": "mart.fact_orders",
+      "column_name": "order_value",
+      "data_type": "numeric"
+    },
+    {
+      "table_name": "mart.fact_orders",
+      "column_name": "customer_order_seq",
+      "data_type": "bigint"
+    },
+    {
+      "table_name": "mart.fact_orders",
+      "column_name": "prev_order_ts",
+      "data_type": "timestamp without time zone"
+    },
+    {
+      "table_name": "mart.session_funnel",
+      "column_name": "user_id",
+      "data_type": "bigint"
+    },
+    {
+      "table_name": "mart.session_funnel",
+      "column_name": "session_id",
+      "data_type": "text"
+    },
+    {
+      "table_name": "mart.session_funnel",
+      "column_name": "session_start",
+      "data_type": "timestamp without time zone"
+    },
+    {
+      "table_name": "mart.session_funnel",
+      "column_name": "has_view",
+      "data_type": "boolean"
+    },
+    {
+      "table_name": "mart.session_funnel",
+      "column_name": "has_cart",
+      "data_type": "boolean"
+    },
+    {
+      "table_name": "mart.session_funnel",
+      "column_name": "has_purchase",
+      "data_type": "boolean"
+    },
+    {
+      "table_name": "mart.user_product_funnel",
+      "column_name": "user_id",
+      "data_type": "bigint"
+    },
+    {
+      "table_name": "mart.user_product_funnel",
+      "column_name": "product_id",
+      "data_type": "bigint"
+    },
+    {
+      "table_name": "mart.user_product_funnel",
+      "column_name": "has_view",
+      "data_type": "boolean"
+    },
+    {
+      "table_name": "mart.user_product_funnel",
+      "column_name": "has_cart",
+      "data_type": "boolean"
+    },
+    {
+      "table_name": "mart.user_product_funnel",
+      "column_name": "has_remove",
+      "data_type": "boolean"
+    },
+    {
+      "table_name": "mart.user_product_funnel",
+      "column_name": "has_purchase",
+      "data_type": "boolean"
+    },
+    {
+      "table_name": "mart.user_product_funnel",
+      "column_name": "cart_price",
+      "data_type": "numeric"
+    },
+    {
+      "table_name": "raw.events",
+      "column_name": "raw_id",
+      "data_type": "bigint"
+    },
+    {
+      "table_name": "raw.events",
+      "column_name": "source_file",
+      "data_type": "text"
+    },
+    {
+      "table_name": "raw.events",
+      "column_name": "event_time",
+      "data_type": "text"
+    },
+    {
+      "table_name": "raw.events",
+      "column_name": "event_type",
+      "data_type": "text"
+    },
+    {
+      "table_name": "raw.events",
+      "column_name": "product_id",
+      "data_type": "text"
+    },
+    {
+      "table_name": "raw.events",
+      "column_name": "category_id",
+      "data_type": "text"
+    },
+    {
+      "table_name": "raw.events",
+      "column_name": "category_code",
+      "data_type": "text"
+    },
+    {
+      "table_name": "raw.events",
+      "column_name": "brand",
+      "data_type": "text"
+    },
+    {
+      "table_name": "raw.events",
+      "column_name": "price",
+      "data_type": "text"
+    },
+    {
+      "table_name": "raw.events",
+      "column_name": "user_id",
+      "data_type": "text"
+    },
+    {
+      "table_name": "raw.events",
+      "column_name": "user_session",
+      "data_type": "text"
+    }
+  ],
+  "row_reconciliation_by_file": [
+    {
+      "source_file": "2019-Oct.csv",
+      "raw_rows": 4102283,
+      "valid_rows": 3889108,
+      "excluded_rows": 213175,
+      "excluded_pct": 5.196,
+      "min_event_ts": "2019-10-01 00:00:00",
+      "max_event_ts": "2019-10-31 23:59:54"
+    },
+    {
+      "source_file": "2019-Nov.csv",
+      "raw_rows": 4635837,
+      "valid_rows": 4389128,
+      "excluded_rows": 246709,
+      "excluded_pct": 5.322,
+      "min_event_ts": "2019-11-01 00:00:02",
+      "max_event_ts": "2019-11-30 23:59:58"
+    },
+    {
+      "source_file": "2019-Dec.csv",
+      "raw_rows": 3533286,
+      "valid_rows": 3349409,
+      "excluded_rows": 183877,
+      "excluded_pct": 5.204,
+      "min_event_ts": "2019-12-01 00:00:00",
+      "max_event_ts": "2019-12-31 23:59:57"
+    },
+    {
+      "source_file": "2020-Jan.csv",
+      "raw_rows": 4264752,
+      "valid_rows": 4039615,
+      "excluded_rows": 225137,
+      "excluded_pct": 5.279,
+      "min_event_ts": "2020-01-01 00:00:00",
+      "max_event_ts": "2020-01-31 23:59:58"
+    },
+    {
+      "source_file": "2020-Feb.csv",
+      "raw_rows": 4156682,
+      "valid_rows": 3916358,
+      "excluded_rows": 240324,
+      "excluded_pct": 5.782,
+      "min_event_ts": "2020-02-01 00:00:01",
+      "max_event_ts": "2020-02-29 23:59:59"
+    }
+  ],
+  "flag_summary_by_event_type": [
+    {
+      "event_type": "ALL",
+      "raw_rows": 20692840,
+      "exact_duplicates": 1109098,
+      "invalid_or_out_of_window_ts": 0,
+      "invalid_event_type": 0,
+      "invalid_user_id": 0,
+      "invalid_product_id": 0,
+      "negative_or_missing_price": 131,
+      "zero_price_kept": 104157,
+      "missing_session_kept": 4598,
+      "valid_rows": 19583618,
+      "excluded_rows": 1109222
+    },
+    {
+      "event_type": "view",
+      "raw_rows": 9657821,
+      "exact_duplicates": 1031,
+      "invalid_or_out_of_window_ts": 0,
+      "invalid_event_type": 0,
+      "invalid_user_id": 0,
+      "invalid_product_id": 0,
+      "negative_or_missing_price": 2,
+      "zero_price_kept": 30490,
+      "missing_session_kept": 31,
+      "valid_rows": 9656788,
+      "excluded_rows": 1033
+    },
+    {
+      "event_type": "cart",
+      "raw_rows": 5768333,
+      "exact_duplicates": 115342,
+      "invalid_or_out_of_window_ts": 0,
+      "invalid_event_type": 0,
+      "invalid_user_id": 0,
+      "invalid_product_id": 0,
+      "negative_or_missing_price": 0,
+      "zero_price_kept": 49370,
+      "missing_session_kept": 3776,
+      "valid_rows": 5652991,
+      "excluded_rows": 115342
+    },
+    {
+      "event_type": "remove_from_cart",
+      "raw_rows": 3979679,
+      "exact_duplicates": 991820,
+      "invalid_or_out_of_window_ts": 0,
+      "invalid_event_type": 0,
+      "invalid_user_id": 0,
+      "invalid_product_id": 0,
+      "negative_or_missing_price": 3,
+      "zero_price_kept": 24296,
+      "missing_session_kept": 791,
+      "valid_rows": 2987856,
+      "excluded_rows": 991823
+    },
+    {
+      "event_type": "purchase",
+      "raw_rows": 1287007,
+      "exact_duplicates": 905,
+      "invalid_or_out_of_window_ts": 0,
+      "invalid_event_type": 0,
+      "invalid_user_id": 0,
+      "invalid_product_id": 0,
+      "negative_or_missing_price": 126,
+      "zero_price_kept": 1,
+      "missing_session_kept": 0,
+      "valid_rows": 1285983,
+      "excluded_rows": 1024
+    }
+  ],
+  "missing_values": [
+    {
+      "rows": 20692840,
+      "event_ts_null": 0,
+      "event_type_null": 0,
+      "product_id_null": 0,
+      "category_id_null": 0,
+      "category_code_null": 20339246,
+      "category_code_null_pct": 98.29,
+      "brand_null": 8757117,
+      "brand_null_pct": 42.32,
+      "price_null": 0,
+      "user_id_null": 0,
+      "session_id_null": 4598
+    }
+  ],
+  "price_distribution_valid": [
+    {
+      "event_type": "view",
+      "rows": 9656788,
+      "min_price": 0,
+      "p25": 2.81,
+      "p50": 5.08,
+      "p75": 10.0,
+      "p99": 137.78,
+      "p999": 299.81,
+      "max_price": 327.78
+    },
+    {
+      "event_type": "cart",
+      "rows": 5652991,
+      "min_price": 0,
+      "p25": 1.59,
+      "p50": 3.14,
+      "p75": 5.56,
+      "p99": 42.7,
+      "p999": 173.81,
+      "max_price": 327.78
+    },
+    {
+      "event_type": "remove_from_cart",
+      "rows": 2987856,
+      "min_price": 0,
+      "p25": 1.75,
+      "p50": 3.33,
+      "p75": 5.56,
+      "p99": 39.67,
+      "p999": 165.08,
+      "max_price": 327.78
+    },
+    {
+      "event_type": "purchase",
+      "rows": 1285983,
+      "min_price": 0,
+      "p25": 1.59,
+      "p50": 3.0,
+      "p75": 5.4,
+      "p99": 33.33,
+      "p999": 130.89,
+      "max_price": 327.78
+    }
+  ],
+  "order_value_distribution": [
+    {
+      "orders": 157793,
+      "min_value": 0.13,
+      "p50": 29.15,
+      "p90": 78.59,
+      "p99": 214.5607999999999,
+      "p999": 453.80352000002574,
+      "max_value": 1729.59,
+      "iqr_upper_fence": 99.005,
+      "orders_above_iqr_fence": 9225,
+      "orders_above_3iqr": 3767,
+      "revenue_pct_above_iqr_fence": 24.18,
+      "items_p50": 6.0,
+      "items_p99": 42.0,
+      "items_max": 429
+    }
+  ],
+  "aov_outlier_sensitivity": [
+    {
+      "aov_all_orders": 40.23,
+      "aov_excl_top_0_1pct": 39.64,
+      "orders_above_p999": 158,
+      "median_order_value": 29.15
+    }
+  ],
+  "order_definition_sensitivity": [
+    {
+      "orders_if_one_per_session": 155617,
+      "orders_if_one_per_timestamp": 159382,
+      "orders_30min_split_used": 157793,
+      "repeat_rate_pct_if_one_per_session": 21.09,
+      "repeat_rate_pct_used": 21.81
+    }
+  ],
+  "duplicate_purchase_sensitivity": [
+    {
+      "duplicate_purchase_rows": 898,
+      "duplicate_purchase_value": 3562.59,
+      "gmv_used": 6348267.7,
+      "pct_of_gmv": 0.056
+    }
+  ],
+  "excluded_negative_price_purchases": [
+    {
+      "rows": 126,
+      "total_price": -3825.42,
+      "sessions": 112,
+      "products": 5
+    }
+  ],
+  "model_integrity_checks": [
+    {
+      "orphan_order_items": 0,
+      "orders_without_customer": 0,
+      "events_without_product": 0,
+      "revenue_reconciles": true,
+      "purchase_lines_reconcile": true,
+      "customers_reconcile": true,
+      "valid_events_reconcile": true,
+      "negative_value_orders": 0,
+      "sessions_shared_by_users": 272
+    }
+  ],
+  "funnel_consistency": [
+    {
+      "purchasers": 110518,
+      "purchasers_never_viewed": 5312,
+      "purchasers_never_carted": 911,
+      "first_cart_after_first_purchase": 391,
+      "carters_never_viewed": 40282
+    }
+  ],
+  "first_seen_by_month": [
+    {
+      "first_seen_month": "2019-10-01",
+      "users": 399664,
+      "of_which_customers": 38290
+    },
+    {
+      "first_seen_month": "2019-11-01",
+      "users": 313436,
+      "of_which_customers": 25041
+    },
+    {
+      "first_seen_month": "2019-12-01",
+      "users": 299461,
+      "of_which_customers": 17358
+    },
+    {
+      "first_seen_month": "2020-01-01",
+      "users": 328938,
+      "of_which_customers": 17241
+    },
+    {
+      "first_seen_month": "2020-02-01",
+      "users": 297859,
+      "of_which_customers": 12588
+    }
+  ],
+  "column_profile": [
+    {
+      "products": 54571,
+      "category_ids": 525,
+      "category_codes": 12,
+      "brands": 273,
+      "users": 1639358
+    }
+  ],
+  "product_attribute_drift": [
+    {
+      "products": 54571,
+      "products_multi_category": 1619,
+      "products_multi_brand": 24,
+      "products_multi_price": 41508,
+      "products_multi_price_pct": 76.06
+    }
+  ],
+  "purchase_session_checkouts": [
+    {
+      "purchase_sessions": 155617,
+      "single_timestamp_sessions": 152931,
+      "single_timestamp_pct": 98.27,
+      "sessions_spanning_1d_plus": 676
+    }
+  ]
+}

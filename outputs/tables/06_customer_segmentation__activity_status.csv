@@ -1,0 +1,3 @@
+status,customers,customers_pct,revenue_pct
+active (ordered in last 30d),26551,24.02,34.42
+inactive (no order in last 30d),83967,75.98,65.58

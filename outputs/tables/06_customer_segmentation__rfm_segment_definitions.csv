@@ -1,0 +1,7 @@
+rfm_segment,rule
+1 Champions,F >= 3 and last order <= 30 days ago
+2 Active repeaters,F >= 2 and last order <= 60 days ago (not Champions)
+3 At-risk repeaters,F >= 2 and last order > 60 days ago
+4 Recent one-timers,F = 1 and order <= 30 days ago
+5 Lapsing one-timers,F = 1 and order 31-90 days ago
+6 Dormant one-timers,F = 1 and order > 90 days ago

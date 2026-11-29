@@ -1,0 +1,7 @@
+rfm_segment,customers,customers_pct,revenue,revenue_pct,avg_orders,aov,revenue_per_customer,avg_recency_days
+1 Champions,5111,4.62,1181815.49,18.62,4.94,46.77,231.23,13.0
+2 Active repeaters,10537,9.53,1124693.39,17.72,2.46,43.39,106.74,31.0
+3 At-risk repeaters,8458,7.65,860620.67,13.56,2.39,42.61,101.75,94.8
+4 Recent one-timers,17106,15.48,634154.75,9.99,1.0,37.07,37.07,15.1
+5 Lapsing one-timers,32414,29.33,1165649.0,18.36,1.0,35.96,35.96,59.1
+6 Dormant one-timers,36892,33.38,1381334.4,21.76,1.0,37.44,37.44,118.9

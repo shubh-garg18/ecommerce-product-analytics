@@ -1,0 +1,2838 @@
+{
+  "meta": {
+    "dataset": "eCommerce Events History in Cosmetics Shop (REES46 / Open CDP)",
+    "source_url": "https://www.kaggle.com/datasets/mkechinov/ecommerce-events-history-in-cosmetics-shop",
+    "window_utc": "2019-10-01 00:00 to 2020-03-01 00:00 (exclusive)",
+    "revenue_definition": "sum of valid purchase-event prices (GMV proxy; quantity not recorded; currency not stated by the source)",
+    "order_definition": "a user's purchase events within one session, split when consecutive purchases are > 30 minutes apart (source has no order ID)",
+    "raw_rows": {
+      "value": 20692840,
+      "source": "sql/01_data_quality.sql#table_row_counts"
+    },
+    "valid_events": {
+      "value": 19583618,
+      "source": "sql/01_data_quality.sql#table_row_counts"
+    },
+    "excluded_events": {
+      "value": 1109222,
+      "source": "sql/01_data_quality.sql#table_row_counts"
+    },
+    "valid_events_pct": {
+      "value": 94.64,
+      "source": "sql/01_data_quality.sql#table_row_counts"
+    },
+    "excluded_events_pct": {
+      "value": 5.36,
+      "source": "sql/01_data_quality.sql#table_row_counts"
+    }
+  },
+  "core": {
+    "total_users": {
+      "value": 1639358,
+      "source": "sql/02_core_metrics.sql#core_totals"
+    },
+    "total_sessions": {
+      "value": 4536271,
+      "source": "sql/02_core_metrics.sql#core_totals"
+    },
+    "products_seen": {
+      "value": 54566,
+      "source": "sql/02_core_metrics.sql#core_totals"
+    },
+    "total_customers": {
+      "value": 110518,
+      "source": "sql/02_core_metrics.sql#core_totals"
+    },
+    "total_orders": {
+      "value": 157793,
+      "source": "sql/02_core_metrics.sql#core_totals"
+    },
+    "total_items": {
+      "value": 1285983,
+      "source": "sql/02_core_metrics.sql#core_totals"
+    },
+    "total_revenue": {
+      "value": 6348267.7,
+      "source": "sql/02_core_metrics.sql#core_totals"
+    },
+    "aov": {
+      "value": 40.23,
+      "source": "sql/02_core_metrics.sql#core_totals"
+    },
+    "median_order_value": {
+      "value": 29.15,
+      "source": "sql/02_core_metrics.sql#core_totals"
+    },
+    "orders_per_customer": {
+      "value": 1.428,
+      "source": "sql/02_core_metrics.sql#core_totals"
+    },
+    "items_per_order": {
+      "value": 8.15,
+      "source": "sql/02_core_metrics.sql#core_totals"
+    },
+    "revenue_per_customer": {
+      "value": 57.44,
+      "source": "sql/02_core_metrics.sql#core_totals"
+    },
+    "repeat_customer_rate_pct": {
+      "value": 21.81,
+      "source": "sql/02_core_metrics.sql#core_totals"
+    },
+    "user_to_customer_pct": {
+      "value": 6.74,
+      "source": "sql/02_core_metrics.sql#core_totals"
+    },
+    "active_customers_last_30d": {
+      "value": 26551,
+      "source": "sql/02_core_metrics.sql#core_totals"
+    },
+    "peak_month_by_orders": {
+      "value": "2019-11",
+      "source": "sql/02_core_metrics.sql#monthly_kpis"
+    },
+    "peak_month_orders": {
+      "value": 36861,
+      "source": "sql/02_core_metrics.sql#monthly_kpis"
+    },
+    "revenue_from_returning_pct_2019-10": {
+      "value": 0.0,
+      "source": "sql/02_core_metrics.sql#monthly_kpis"
+    },
+    "orders_mom_pct_2019-11": {
+      "value": 24.4,
+      "source": "sql/02_core_metrics.sql#monthly_kpis"
+    },
+    "revenue_mom_pct_2019-11": {
+      "value": 26.42,
+      "source": "sql/02_core_metrics.sql#monthly_kpis"
+    },
+    "revenue_from_returning_pct_2019-11": {
+      "value": 21.07,
+      "source": "sql/02_core_metrics.sql#monthly_kpis"
+    },
+    "orders_mom_pct_2019-12": {
+      "value": -21.11,
+      "source": "sql/02_core_metrics.sql#monthly_kpis"
+    },
+    "revenue_mom_pct_2019-12": {
+      "value": -29.6,
+      "source": "sql/02_core_metrics.sql#monthly_kpis"
+    },
+    "revenue_from_returning_pct_2019-12": {
+      "value": 28.94,
+      "source": "sql/02_core_metrics.sql#monthly_kpis"
+    },
+    "orders_mom_pct_2020-01": {
+      "value": 12.08,
+      "source": "sql/02_core_metrics.sql#monthly_kpis"
+    },
+    "revenue_mom_pct_2020-01": {
+      "value": 22.65,
+      "source": "sql/02_core_metrics.sql#monthly_kpis"
+    },
+    "revenue_from_returning_pct_2020-01": {
+      "value": 34.48,
+      "source": "sql/02_core_metrics.sql#monthly_kpis"
+    },
+    "orders_mom_pct_2020-02": {
+      "value": -9.09,
+      "source": "sql/02_core_metrics.sql#monthly_kpis"
+    },
+    "revenue_mom_pct_2020-02": {
+      "value": -8.69,
+      "source": "sql/02_core_metrics.sql#monthly_kpis"
+    },
+    "revenue_from_returning_pct_2020-02": {
+      "value": 37.96,
+      "source": "sql/02_core_metrics.sql#monthly_kpis"
+    },
+    "first_order_aov": {
+      "value": 38.83,
+      "source": "sql/02_core_metrics.sql#first_vs_repeat_orders"
+    },
+    "repeat_order_aov": {
+      "value": 43.51,
+      "source": "sql/02_core_metrics.sql#first_vs_repeat_orders"
+    },
+    "first_order_items_per_order": {
+      "value": 7.69,
+      "source": "sql/02_core_metrics.sql#first_vs_repeat_orders"
+    },
+    "repeat_order_items_per_order": {
+      "value": 9.23,
+      "source": "sql/02_core_metrics.sql#first_vs_repeat_orders"
+    },
+    "top_category_id": {
+      "value": "1487580005092295511",
+      "source": "sql/02_core_metrics.sql#category_performance"
+    },
+    "top_category_revenue_share_pct": {
+      "value": 6.589,
+      "source": "sql/02_core_metrics.sql#category_performance"
+    },
+    "categories_with_sales": {
+      "value": 468,
+      "source": "sql/02_core_metrics.sql#category_concentration"
+    },
+    "categories_for_50pct_revenue": {
+      "value": 25,
+      "source": "sql/02_core_metrics.sql#category_concentration"
+    },
+    "categories_for_80pct_revenue": {
+      "value": 86,
+      "source": "sql/02_core_metrics.sql#category_concentration"
+    },
+    "top10_category_revenue_pct": {
+      "value": 32.52,
+      "source": "sql/02_core_metrics.sql#category_concentration"
+    },
+    "cat_rank1_id": {
+      "value": "1487580005092295511",
+      "source": "sql/02_core_metrics.sql#category_performance"
+    },
+    "cat_rank1_revenue_rank": {
+      "value": 1,
+      "source": "sql/02_core_metrics.sql#category_performance"
+    },
+    "cat_rank1_items": {
+      "value": 44864,
+      "source": "sql/02_core_metrics.sql#category_performance"
+    },
+    "cat_rank1_revenue_share_pct": {
+      "value": 6.589,
+      "source": "sql/02_core_metrics.sql#category_performance"
+    },
+    "cat_rank1_pct_of_orders_containing": {
+      "value": 19.371,
+      "source": "sql/02_core_metrics.sql#category_performance"
+    },
+    "cat_rank1_avg_item_price": {
+      "value": 9.32,
+      "source": "sql/02_core_metrics.sql#category_performance"
+    },
+    "cat_rank1_aov_of_orders_containing": {
+      "value": 58.84,
+      "source": "sql/02_core_metrics.sql#category_performance"
+    },
+    "cat_rank1_category_repurchase_rate_pct": {
+      "value": 18.21,
+      "source": "sql/02_core_metrics.sql#category_performance"
+    },
+    "cat_rank2_id": {
+      "value": "1487580006300255120",
+      "source": "sql/02_core_metrics.sql#category_performance"
+    },
+    "cat_rank2_revenue_rank": {
+      "value": 2,
+      "source": "sql/02_core_metrics.sql#category_performance"
+    },
+    "cat_rank2_items": {
+      "value": 3810,
+      "source": "sql/02_core_metrics.sql#category_performance"
+    },
+    "cat_rank2_revenue_share_pct": {
+      "value": 5.54,
+      "source": "sql/02_core_metrics.sql#category_performance"
+    },
+    "cat_rank2_pct_of_orders_containing": {
+      "value": 2.337,
+      "source": "sql/02_core_metrics.sql#category_performance"
+    },
+    "cat_rank2_avg_item_price": {
+      "value": 92.3,
+      "source": "sql/02_core_metrics.sql#category_performance"
+    },
+    "cat_rank2_aov_of_orders_containing": {
+      "value": 138.84,
+      "source": "sql/02_core_metrics.sql#category_performance"
+    },
+    "cat_rank2_category_repurchase_rate_pct": {
+      "value": 4.73,
+      "source": "sql/02_core_metrics.sql#category_performance"
+    },
+    "cat_most_items_id": {
+      "value": "1487580007675986893",
+      "source": "sql/02_core_metrics.sql#category_performance"
+    },
+    "cat_most_items_revenue_rank": {
+      "value": 12,
+      "source": "sql/02_core_metrics.sql#category_performance"
+    },
+    "cat_most_items_items": {
+      "value": 80135,
+      "source": "sql/02_core_metrics.sql#category_performance"
+    },
+    "cat_most_items_revenue_share_pct": {
+      "value": 1.618,
+      "source": "sql/02_core_metrics.sql#category_performance"
+    },
+    "cat_most_items_pct_of_orders_containing": {
+      "value": 10.618,
+      "source": "sql/02_core_metrics.sql#category_performance"
+    },
+    "cat_most_items_avg_item_price": {
+      "value": 1.28,
+      "source": "sql/02_core_metrics.sql#category_performance"
+    },
+    "cat_most_items_aov_of_orders_containing": {
+      "value": 56.48,
+      "source": "sql/02_core_metrics.sql#category_performance"
+    },
+    "cat_most_items_category_repurchase_rate_pct": {
+      "value": 17.04,
+      "source": "sql/02_core_metrics.sql#category_performance"
+    },
+    "unknown_brand_revenue_share_pct": {
+      "value": 40.376,
+      "source": "sql/02_core_metrics.sql#brand_performance"
+    },
+    "top_named_brand": {
+      "value": "runail",
+      "source": "sql/02_core_metrics.sql#brand_performance"
+    },
+    "top_named_brand_revenue_share_pct": {
+      "value": 5.408,
+      "source": "sql/02_core_metrics.sql#brand_performance"
+    },
+    "top_1pct_customers_revenue_pct": {
+      "value": 11.19,
+      "source": "sql/02_core_metrics.sql#customer_revenue_concentration"
+    },
+    "top_10pct_customers_revenue_pct": {
+      "value": 43,
+      "source": "sql/02_core_metrics.sql#customer_revenue_concentration"
+    },
+    "top_20pct_customers_revenue_pct": {
+      "value": 59.31,
+      "source": "sql/02_core_metrics.sql#customer_revenue_concentration"
+    },
+    "peak_order_date": {
+      "value": "2019-11-22",
+      "source": "sql/02_core_metrics.sql#daily_orders_profile"
+    },
+    "peak_day_orders": {
+      "value": 2364,
+      "source": "sql/02_core_metrics.sql#daily_orders_profile"
+    },
+    "peak_day_orders_vs_daily_avg": {
+      "value": 2.28,
+      "source": "sql/02_core_metrics.sql#daily_orders_profile"
+    }
+  },
+  "tables": {
+    "monthly_kpis": [
+      {
+        "month": "2019-10-01",
+        "monthly_active_users": 399664,
+        "sessions": 873984,
+        "monthly_active_customers": 25762,
+        "new_customers": 25762,
+        "returning_customers": 0,
+        "orders": 29630,
+        "revenue": 1210921.55,
+        "aov": 40.87,
+        "user_to_customer_pct": 6.45,
+        "orders_mom_pct": null,
+        "revenue_mom_pct": null,
+        "revenue_from_returning_pct": 0.0
+      },
+      {
+        "month": "2019-11-01",
+        "monthly_active_users": 368232,
+        "sessions": 942072,
+        "monthly_active_customers": 31524,
+        "new_customers": 26761,
+        "returning_customers": 4763,
+        "orders": 36861,
+        "revenue": 1530831.06,
+        "aov": 41.53,
+        "user_to_customer_pct": 8.56,
+        "orders_mom_pct": 24.4,
+        "revenue_mom_pct": 26.42,
+        "revenue_from_returning_pct": 21.07
+      },
+      {
+        "month": "2019-12-01",
+        "monthly_active_users": 370154,
+        "sessions": 839865,
+        "monthly_active_customers": 25613,
+        "new_customers": 19702,
+        "returning_customers": 5911,
+        "orders": 29080,
+        "revenue": 1077689.23,
+        "aov": 37.06,
+        "user_to_customer_pct": 6.92,
+        "orders_mom_pct": -21.11,
+        "revenue_mom_pct": -29.6,
+        "revenue_from_returning_pct": 28.94
+      },
+      {
+        "month": "2020-01-01",
+        "monthly_active_users": 410073,
+        "sessions": 965455,
+        "monthly_active_customers": 28220,
+        "new_customers": 20427,
+        "returning_customers": 7793,
+        "orders": 32592,
+        "revenue": 1321825.06,
+        "aov": 40.56,
+        "user_to_customer_pct": 6.88,
+        "orders_mom_pct": 12.08,
+        "revenue_mom_pct": 22.65,
+        "revenue_from_returning_pct": 34.48
+      },
+      {
+        "month": "2020-02-01",
+        "monthly_active_users": 391055,
+        "sessions": 931764,
+        "monthly_active_customers": 25759,
+        "new_customers": 17866,
+        "returning_customers": 7893,
+        "orders": 29630,
+        "revenue": 1207000.8,
+        "aov": 40.74,
+        "user_to_customer_pct": 6.59,
+        "orders_mom_pct": -9.09,
+        "revenue_mom_pct": -8.69,
+        "revenue_from_returning_pct": 37.96
+      }
+    ],
+    "first_vs_repeat_orders": [
+      {
+        "order_type": "first_order",
+        "orders": 110518,
+        "revenue": 4291238.14,
+        "orders_pct": 70.04,
+        "revenue_pct": 67.6,
+        "aov": 38.83,
+        "median_order_value": 27.08,
+        "items_per_order": 7.69
+      },
+      {
+        "order_type": "repeat_order",
+        "orders": 47275,
+        "revenue": 2057029.56,
+        "orders_pct": 29.96,
+        "revenue_pct": 32.4,
+        "aov": 43.51,
+        "median_order_value": 34.09,
+        "items_per_order": 9.23
+      }
+    ],
+    "category_performance_top15": [
+      {
+        "revenue_rank": 1,
+        "category_id": 1487580005092295511,
+        "category_code": null,
+        "items": 44864,
+        "orders": 30566,
+        "customers": 23478,
+        "revenue": 418307.97,
+        "revenue_share_pct": 6.589,
+        "cum_revenue_share_pct": 6.589,
+        "pct_of_orders_containing": 19.371,
+        "avg_item_price": 9.32,
+        "aov_of_orders_containing": 58.84,
+        "category_repurchase_rate_pct": 18.21
+      },
+      {
+        "revenue_rank": 2,
+        "category_id": 1487580006300255120,
+        "category_code": null,
+        "items": 3810,
+        "orders": 3687,
+        "customers": 3492,
+        "revenue": 351672.31,
+        "revenue_share_pct": 5.54,
+        "cum_revenue_share_pct": 12.129,
+        "pct_of_orders_containing": 2.337,
+        "avg_item_price": 92.3,
+        "aov_of_orders_containing": 138.84,
+        "category_repurchase_rate_pct": 4.73
+      },
+      {
+        "revenue_rank": 3,
+        "category_id": 1487580005268456287,
+        "category_code": null,
+        "items": 30446,
+        "orders": 24586,
+        "customers": 19800,
+        "revenue": 265282.4,
+        "revenue_share_pct": 4.179,
+        "cum_revenue_share_pct": 16.308,
+        "pct_of_orders_containing": 15.581,
+        "avg_item_price": 8.71,
+        "aov_of_orders_containing": 61.37,
+        "category_repurchase_rate_pct": 16.47
+      },
+      {
+        "revenue_rank": 4,
+        "category_id": 1602943681873052386,
+        "category_code": null,
+        "items": 36216,
+        "orders": 15051,
+        "customers": 12594,
+        "revenue": 186388.51,
+        "revenue_share_pct": 2.936,
+        "cum_revenue_share_pct": 19.244,
+        "pct_of_orders_containing": 9.538,
+        "avg_item_price": 5.15,
+        "aov_of_orders_containing": 58.12,
+        "category_repurchase_rate_pct": 14.61
+      },
+      {
+        "revenue_rank": 5,
+        "category_id": 1487580006317032337,
+        "category_code": null,
+        "items": 50552,
+        "orders": 20110,
+        "customers": 15927,
+        "revenue": 179951.83,
+        "revenue_share_pct": 2.835,
+        "cum_revenue_share_pct": 22.079,
+        "pct_of_orders_containing": 12.745,
+        "avg_item_price": 3.56,
+        "aov_of_orders_containing": 59.93,
+        "category_repurchase_rate_pct": 17.47
+      },
+      {
+        "revenue_rank": 6,
+        "category_id": 1487580008246412266,
+        "category_code": null,
+        "items": 16568,
+        "orders": 12783,
+        "customers": 11384,
+        "revenue": 139889.73,
+        "revenue_share_pct": 2.204,
+        "cum_revenue_share_pct": 24.282,
+        "pct_of_orders_containing": 8.101,
+        "avg_item_price": 8.44,
+        "aov_of_orders_containing": 39.03,
+        "category_repurchase_rate_pct": 9.36
+      },
+      {
+        "revenue_rank": 7,
+        "category_id": 1487580006350586771,
+        "category_code": "appliances.environment.vacuum",
+        "items": 4000,
+        "orders": 3456,
+        "customers": 3192,
+        "revenue": 138623.97,
+        "revenue_share_pct": 2.184,
+        "cum_revenue_share_pct": 26.466,
+        "pct_of_orders_containing": 2.19,
+        "avg_item_price": 34.66,
+        "aov_of_orders_containing": 99.47,
+        "category_repurchase_rate_pct": 6.83
+      },
+      {
+        "revenue_rank": 8,
+        "category_id": 1487580013950664926,
+        "category_code": null,
+        "items": 5896,
+        "orders": 5156,
+        "customers": 4483,
+        "revenue": 135889.39,
+        "revenue_share_pct": 2.141,
+        "cum_revenue_share_pct": 28.606,
+        "pct_of_orders_containing": 3.268,
+        "avg_item_price": 23.05,
+        "aov_of_orders_containing": 64.7,
+        "category_repurchase_rate_pct": 9.59
+      },
+      {
+        "revenue_rank": 9,
+        "category_id": 1487580005595612013,
+        "category_code": null,
+        "items": 44286,
+        "orders": 14342,
+        "customers": 12078,
+        "revenue": 133904.69,
+        "revenue_share_pct": 2.109,
+        "cum_revenue_share_pct": 30.716,
+        "pct_of_orders_containing": 9.089,
+        "avg_item_price": 3.02,
+        "aov_of_orders_containing": 54.46,
+        "category_repurchase_rate_pct": 13.77
+      },
+      {
+        "revenue_rank": 10,
+        "category_id": 1487580009051717646,
+        "category_code": null,
+        "items": 3136,
+        "orders": 3072,
+        "customers": 2921,
+        "revenue": 114642.44,
+        "revenue_share_pct": 1.806,
+        "cum_revenue_share_pct": 32.522,
+        "pct_of_orders_containing": 1.947,
+        "avg_item_price": 36.56,
+        "aov_of_orders_containing": 96.21,
+        "category_repurchase_rate_pct": 4.55
+      },
+      {
+        "revenue_rank": 11,
+        "category_id": 1487580005671109489,
+        "category_code": null,
+        "items": 43273,
+        "orders": 12091,
+        "customers": 10293,
+        "revenue": 107731.88,
+        "revenue_share_pct": 1.697,
+        "cum_revenue_share_pct": 34.219,
+        "pct_of_orders_containing": 7.663,
+        "avg_item_price": 2.49,
+        "aov_of_orders_containing": 49.28,
+        "category_repurchase_rate_pct": 12.75
+      },
+      {
+        "revenue_rank": 12,
+        "category_id": 1487580007675986893,
+        "category_code": null,
+        "items": 80135,
+        "orders": 16755,
+        "customers": 13437,
+        "revenue": 102741.49,
+        "revenue_share_pct": 1.618,
+        "cum_revenue_share_pct": 35.837,
+        "pct_of_orders_containing": 10.618,
+        "avg_item_price": 1.28,
+        "aov_of_orders_containing": 56.48,
+        "category_repurchase_rate_pct": 17.04
+      },
+      {
+        "revenue_rank": 13,
+        "category_id": 1487580005754995573,
+        "category_code": null,
+        "items": 20410,
+        "orders": 6407,
+        "customers": 5371,
+        "revenue": 94801.36,
+        "revenue_share_pct": 1.493,
+        "cum_revenue_share_pct": 37.33,
+        "pct_of_orders_containing": 4.06,
+        "avg_item_price": 4.64,
+        "aov_of_orders_containing": 65.55,
+        "category_repurchase_rate_pct": 14.04
+      },
+      {
+        "revenue_rank": 14,
+        "category_id": 1487580005553668971,
+        "category_code": null,
+        "items": 9458,
+        "orders": 6033,
+        "customers": 4859,
+        "revenue": 93743.77,
+        "revenue_share_pct": 1.477,
+        "cum_revenue_share_pct": 38.807,
+        "pct_of_orders_containing": 3.823,
+        "avg_item_price": 9.91,
+        "aov_of_orders_containing": 60.37,
+        "category_repurchase_rate_pct": 15.58
+      },
+      {
+        "revenue_rank": 15,
+        "category_id": 1487580004916134735,
+        "category_code": null,
+        "items": 15112,
+        "orders": 5418,
+        "customers": 4348,
+        "revenue": 80341.84,
+        "revenue_share_pct": 1.266,
+        "cum_revenue_share_pct": 40.073,
+        "pct_of_orders_containing": 3.434,
+        "avg_item_price": 5.32,
+        "aov_of_orders_containing": 70.83,
+        "category_repurchase_rate_pct": 16.12
+      }
+    ],
+    "funnel_session_stages": [
+      {
+        "step": 1,
+        "stage": "Viewed a product",
+        "sessions": 4280999,
+        "pct_of_viewing_sessions": 100.0,
+        "step_conversion_pct": null,
+        "dropped": null,
+        "step_drop_off_pct": null
+      },
+      {
+        "step": 2,
+        "stage": "Added to cart",
+        "sessions": 788439,
+        "pct_of_viewing_sessions": 18.42,
+        "step_conversion_pct": 18.42,
+        "dropped": 3492560.0,
+        "step_drop_off_pct": 81.58
+      },
+      {
+        "step": 3,
+        "stage": "Purchased",
+        "sessions": 106517,
+        "pct_of_viewing_sessions": 2.49,
+        "step_conversion_pct": 13.51,
+        "dropped": 681922.0,
+        "step_drop_off_pct": 86.49
+      }
+    ],
+    "funnel_user_stages": [
+      {
+        "step": 1,
+        "stage": "Viewed a product",
+        "users": 1597754,
+        "pct_of_viewers": 100.0,
+        "step_conversion_pct": null,
+        "dropped": null,
+        "step_drop_off_pct": null
+      },
+      {
+        "step": 2,
+        "stage": "Added to cart",
+        "users": 358026,
+        "pct_of_viewers": 22.41,
+        "step_conversion_pct": 22.41,
+        "dropped": 1239728.0,
+        "step_drop_off_pct": 77.59
+      },
+      {
+        "step": 3,
+        "stage": "Purchased",
+        "users": 104757,
+        "pct_of_viewers": 6.56,
+        "step_conversion_pct": 29.26,
+        "dropped": 253269.0,
+        "step_drop_off_pct": 70.74
+      }
+    ],
+    "funnel_user_monthly_by_visitor_type": [
+      {
+        "month": "2019-10-01",
+        "visitor_type": "all",
+        "active_users": 399664,
+        "viewers": 388331,
+        "view_cart": 123260,
+        "view_cart_purchase": 23938,
+        "purchasers": 25762,
+        "view_to_cart_pct": 31.74,
+        "cart_to_purchase_pct": 19.42,
+        "view_to_purchase_pct": 6.16,
+        "active_user_purchase_rate_pct": 6.45
+      },
+      {
+        "month": "2019-10-01",
+        "visitor_type": "new",
+        "active_users": 399664,
+        "viewers": 388331,
+        "view_cart": 123260,
+        "view_cart_purchase": 23938,
+        "purchasers": 25762,
+        "view_to_cart_pct": 31.74,
+        "cart_to_purchase_pct": 19.42,
+        "view_to_purchase_pct": 6.16,
+        "active_user_purchase_rate_pct": 6.45
+      },
+      {
+        "month": "2019-11-01",
+        "visitor_type": "all",
+        "active_users": 368232,
+        "viewers": 355643,
+        "view_cart": 84260,
+        "view_cart_purchase": 29532,
+        "purchasers": 31524,
+        "view_to_cart_pct": 23.69,
+        "cart_to_purchase_pct": 35.05,
+        "view_to_purchase_pct": 8.3,
+        "active_user_purchase_rate_pct": 8.56
+      },
+      {
+        "month": "2019-11-01",
+        "visitor_type": "new",
+        "active_users": 313436,
+        "viewers": 302981,
+        "view_cart": 59246,
+        "view_cart_purchase": 18266,
+        "purchasers": 19770,
+        "view_to_cart_pct": 19.55,
+        "cart_to_purchase_pct": 30.83,
+        "view_to_purchase_pct": 6.03,
+        "active_user_purchase_rate_pct": 6.31
+      },
+      {
+        "month": "2019-11-01",
+        "visitor_type": "returning",
+        "active_users": 54796,
+        "viewers": 52662,
+        "view_cart": 25014,
+        "view_cart_purchase": 11266,
+        "purchasers": 11754,
+        "view_to_cart_pct": 47.5,
+        "cart_to_purchase_pct": 45.04,
+        "view_to_purchase_pct": 21.39,
+        "active_user_purchase_rate_pct": 21.45
+      },
+      {
+        "month": "2019-12-01",
+        "visitor_type": "all",
+        "active_users": 370154,
+        "viewers": 358212,
+        "view_cart": 72359,
+        "view_cart_purchase": 23711,
+        "purchasers": 25613,
+        "view_to_cart_pct": 20.2,
+        "cart_to_purchase_pct": 32.77,
+        "view_to_purchase_pct": 6.62,
+        "active_user_purchase_rate_pct": 6.92
+      },
+      {
+        "month": "2019-12-01",
+        "visitor_type": "new",
+        "active_users": 299461,
+        "viewers": 290416,
+        "view_cart": 45076,
+        "view_cart_purchase": 13109,
+        "purchasers": 14367,
+        "view_to_cart_pct": 15.52,
+        "cart_to_purchase_pct": 29.08,
+        "view_to_purchase_pct": 4.51,
+        "active_user_purchase_rate_pct": 4.8
+      },
+      {
+        "month": "2019-12-01",
+        "visitor_type": "returning",
+        "active_users": 70693,
+        "viewers": 67796,
+        "view_cart": 27283,
+        "view_cart_purchase": 10602,
+        "purchasers": 11246,
+        "view_to_cart_pct": 40.24,
+        "cart_to_purchase_pct": 38.86,
+        "view_to_purchase_pct": 15.64,
+        "active_user_purchase_rate_pct": 15.91
+      },
+      {
+        "month": "2020-01-01",
+        "visitor_type": "all",
+        "active_users": 410073,
+        "viewers": 397775,
+        "view_cart": 81202,
+        "view_cart_purchase": 26295,
+        "purchasers": 28220,
+        "view_to_cart_pct": 20.41,
+        "cart_to_purchase_pct": 32.38,
+        "view_to_purchase_pct": 6.61,
+        "active_user_purchase_rate_pct": 6.88
+      },
+      {
+        "month": "2020-01-01",
+        "visitor_type": "new",
+        "active_users": 328938,
+        "viewers": 319678,
+        "view_cart": 50017,
+        "view_cart_purchase": 13701,
+        "purchasers": 14918,
+        "view_to_cart_pct": 15.65,
+        "cart_to_purchase_pct": 27.39,
+        "view_to_purchase_pct": 4.29,
+        "active_user_purchase_rate_pct": 4.54
+      },
+      {
+        "month": "2020-01-01",
+        "visitor_type": "returning",
+        "active_users": 81135,
+        "viewers": 78097,
+        "view_cart": 31185,
+        "view_cart_purchase": 12594,
+        "purchasers": 13302,
+        "view_to_cart_pct": 39.93,
+        "cart_to_purchase_pct": 40.38,
+        "view_to_purchase_pct": 16.13,
+        "active_user_purchase_rate_pct": 16.39
+      },
+      {
+        "month": "2020-02-01",
+        "visitor_type": "all",
+        "active_users": 391055,
+        "viewers": 379246,
+        "view_cart": 78315,
+        "view_cart_purchase": 23990,
+        "purchasers": 25759,
+        "view_to_cart_pct": 20.65,
+        "cart_to_purchase_pct": 30.63,
+        "view_to_purchase_pct": 6.33,
+        "active_user_purchase_rate_pct": 6.59
+      },
+      {
+        "month": "2020-02-01",
+        "visitor_type": "new",
+        "active_users": 297859,
+        "viewers": 289885,
+        "view_cart": 44467,
+        "view_cart_purchase": 11577,
+        "purchasers": 12588,
+        "view_to_cart_pct": 15.34,
+        "cart_to_purchase_pct": 26.04,
+        "view_to_purchase_pct": 3.99,
+        "active_user_purchase_rate_pct": 4.23
+      },
+      {
+        "month": "2020-02-01",
+        "visitor_type": "returning",
+        "active_users": 93196,
+        "viewers": 89361,
+        "view_cart": 33848,
+        "view_cart_purchase": 12413,
+        "purchasers": 13171,
+        "view_to_cart_pct": 37.88,
+        "cart_to_purchase_pct": 36.67,
+        "view_to_purchase_pct": 13.89,
+        "active_user_purchase_rate_pct": 14.13
+      }
+    ],
+    "funnel_by_price_band": [
+      {
+        "price_band": "1: <2",
+        "viewed_pairs": 1118153,
+        "carted_pairs": 345245,
+        "purchased_pairs": 114930,
+        "view_to_cart_pct": 30.88,
+        "cart_to_purchase_pct": 33.29,
+        "view_to_purchase_pct": 10.28
+      },
+      {
+        "price_band": "2: 2-5",
+        "viewed_pairs": 2266643,
+        "carted_pairs": 581222,
+        "purchased_pairs": 167561,
+        "view_to_cart_pct": 25.64,
+        "cart_to_purchase_pct": 28.83,
+        "view_to_purchase_pct": 7.39
+      },
+      {
+        "price_band": "3: 5-10",
+        "viewed_pairs": 1769091,
+        "carted_pairs": 379473,
+        "purchased_pairs": 108550,
+        "view_to_cart_pct": 21.45,
+        "cart_to_purchase_pct": 28.61,
+        "view_to_purchase_pct": 6.14
+      },
+      {
+        "price_band": "4: 10-25",
+        "viewed_pairs": 1071167,
+        "carted_pairs": 166868,
+        "purchased_pairs": 49577,
+        "view_to_cart_pct": 15.58,
+        "cart_to_purchase_pct": 29.71,
+        "view_to_purchase_pct": 4.63
+      },
+      {
+        "price_band": "5: 25+",
+        "viewed_pairs": 674108,
+        "carted_pairs": 53386,
+        "purchased_pairs": 13793,
+        "view_to_cart_pct": 7.92,
+        "cart_to_purchase_pct": 25.84,
+        "view_to_purchase_pct": 2.05
+      }
+    ],
+    "funnel_by_category": [
+      {
+        "category_id": 1487580007675986893,
+        "viewed_pairs": 293404,
+        "carted_pairs": 102479,
+        "purchased_pairs": 29916,
+        "view_to_cart_pct": 34.93,
+        "cart_to_purchase_pct": 29.19,
+        "view_to_purchase_pct": 10.2
+      },
+      {
+        "category_id": 1487580005092295511,
+        "viewed_pairs": 284643,
+        "carted_pairs": 61088,
+        "purchased_pairs": 17491,
+        "view_to_cart_pct": 21.46,
+        "cart_to_purchase_pct": 28.63,
+        "view_to_purchase_pct": 6.14
+      },
+      {
+        "category_id": 1487580005595612013,
+        "viewed_pairs": 214442,
+        "carted_pairs": 64058,
+        "purchased_pairs": 16421,
+        "view_to_cart_pct": 29.87,
+        "cart_to_purchase_pct": 25.63,
+        "view_to_purchase_pct": 7.66
+      },
+      {
+        "category_id": 1602943681873052386,
+        "viewed_pairs": 202628,
+        "carted_pairs": 53537,
+        "purchased_pairs": 15815,
+        "view_to_cart_pct": 26.42,
+        "cart_to_purchase_pct": 29.54,
+        "view_to_purchase_pct": 7.8
+      },
+      {
+        "category_id": 1487580006300255120,
+        "viewed_pairs": 184346,
+        "carted_pairs": 12182,
+        "purchased_pairs": 2941,
+        "view_to_cart_pct": 6.61,
+        "cart_to_purchase_pct": 24.14,
+        "view_to_purchase_pct": 1.6
+      },
+      {
+        "category_id": 1487580013841613016,
+        "viewed_pairs": 180832,
+        "carted_pairs": 24360,
+        "purchased_pairs": 6524,
+        "view_to_cart_pct": 13.47,
+        "cart_to_purchase_pct": 26.78,
+        "view_to_purchase_pct": 3.61
+      },
+      {
+        "category_id": 1487580008246412266,
+        "viewed_pairs": 173308,
+        "carted_pairs": 28615,
+        "purchased_pairs": 8248,
+        "view_to_cart_pct": 16.51,
+        "cart_to_purchase_pct": 28.82,
+        "view_to_purchase_pct": 4.76
+      },
+      {
+        "category_id": 1487580005268456287,
+        "viewed_pairs": 163676,
+        "carted_pairs": 33233,
+        "purchased_pairs": 10531,
+        "view_to_cart_pct": 20.3,
+        "cart_to_purchase_pct": 31.69,
+        "view_to_purchase_pct": 6.43
+      },
+      {
+        "category_id": 1487580005671109489,
+        "viewed_pairs": 159507,
+        "carted_pairs": 52905,
+        "purchased_pairs": 14023,
+        "view_to_cart_pct": 33.17,
+        "cart_to_purchase_pct": 26.51,
+        "view_to_purchase_pct": 8.79
+      },
+      {
+        "category_id": 1487580013950664926,
+        "viewed_pairs": 158392,
+        "carted_pairs": 14444,
+        "purchased_pairs": 3961,
+        "view_to_cart_pct": 9.12,
+        "cart_to_purchase_pct": 27.42,
+        "view_to_purchase_pct": 2.5
+      }
+    ],
+    "cohort_dn_retention": [
+      {
+        "cohort": "2019-10",
+        "customers": 25762,
+        "d7_eligible": 25762,
+        "d7_retained": 1566,
+        "d7_retention_pct": 6.08,
+        "d30_eligible": 25762,
+        "d30_retained": 4655,
+        "d30_retention_pct": 18.07
+      },
+      {
+        "cohort": "2019-11",
+        "customers": 26761,
+        "d7_eligible": 26761,
+        "d7_retained": 1573,
+        "d7_retention_pct": 5.88,
+        "d30_eligible": 26761,
+        "d30_retained": 3929,
+        "d30_retention_pct": 14.68
+      },
+      {
+        "cohort": "2019-12",
+        "customers": 19702,
+        "d7_eligible": 19702,
+        "d7_retained": 966,
+        "d7_retention_pct": 4.9,
+        "d30_eligible": 19702,
+        "d30_retained": 2038,
+        "d30_retention_pct": 10.34
+      },
+      {
+        "cohort": "2020-01",
+        "customers": 20427,
+        "d7_eligible": 20427,
+        "d7_retained": 1134,
+        "d7_retention_pct": 5.55,
+        "d30_eligible": 19754,
+        "d30_retained": 2526,
+        "d30_retention_pct": 12.79
+      },
+      {
+        "cohort": "2020-02",
+        "customers": 17866,
+        "d7_eligible": 13757,
+        "d7_retained": 715,
+        "d7_retention_pct": 5.2,
+        "d30_eligible": 0,
+        "d30_retained": 0,
+        "d30_retention_pct": null
+      },
+      {
+        "cohort": "All",
+        "customers": 110518,
+        "d7_eligible": 106409,
+        "d7_retained": 5954,
+        "d7_retention_pct": 5.6,
+        "d30_eligible": 91979,
+        "d30_retained": 13148,
+        "d30_retention_pct": 14.29
+      }
+    ],
+    "cohort_summary": [
+      {
+        "cohort_month": "2019-10-01",
+        "cohort_size": 25762,
+        "orders": 49408,
+        "revenue": 2122086.18,
+        "revenue_per_customer": 82.37,
+        "first_order_aov": 40.68,
+        "orders_per_customer": 1.918,
+        "repeat_customers": 9127,
+        "repeat_rate_in_window_pct": 35.43,
+        "days_observable_from_cohort_start": 152
+      },
+      {
+        "cohort_month": "2019-11-01",
+        "cohort_size": 26761,
+        "orders": 39147,
+        "revenue": 1604908.57,
+        "revenue_per_customer": 59.97,
+        "first_order_aov": 40.09,
+        "orders_per_customer": 1.463,
+        "repeat_customers": 6962,
+        "repeat_rate_in_window_pct": 26.02,
+        "days_observable_from_cohort_start": 121
+      },
+      {
+        "cohort_month": "2019-12-01",
+        "cohort_size": 19702,
+        "orders": 25064,
+        "revenue": 909291.78,
+        "revenue_per_customer": 46.15,
+        "first_order_aov": 35.72,
+        "orders_per_customer": 1.272,
+        "repeat_customers": 3549,
+        "repeat_rate_in_window_pct": 18.01,
+        "days_observable_from_cohort_start": 91
+      },
+      {
+        "cohort_month": "2020-01-01",
+        "cohort_size": 20427,
+        "orders": 24672,
+        "revenue": 963153.69,
+        "revenue_per_customer": 47.15,
+        "first_order_aov": 38.39,
+        "orders_per_customer": 1.208,
+        "repeat_customers": 3112,
+        "repeat_rate_in_window_pct": 15.23,
+        "days_observable_from_cohort_start": 60
+      },
+      {
+        "cohort_month": "2020-02-01",
+        "cohort_size": 17866,
+        "orders": 19502,
+        "revenue": 748827.48,
+        "revenue_per_customer": 41.91,
+        "first_order_aov": 38.2,
+        "orders_per_customer": 1.092,
+        "repeat_customers": 1356,
+        "repeat_rate_in_window_pct": 7.59,
+        "days_observable_from_cohort_start": 29
+      }
+    ],
+    "cohort_retention_matrix": [
+      {
+        "cohort_month": "2019-10-01",
+        "month_offset": 0,
+        "cohort_size": 25762,
+        "active_customers": 25762,
+        "retention_pct": 100.0
+      },
+      {
+        "cohort_month": "2019-10-01",
+        "month_offset": 1,
+        "cohort_size": 25762,
+        "active_customers": 4763,
+        "retention_pct": 18.49
+      },
+      {
+        "cohort_month": "2019-10-01",
+        "month_offset": 2,
+        "cohort_size": 25762,
+        "active_customers": 3293,
+        "retention_pct": 12.78
+      },
+      {
+        "cohort_month": "2019-10-01",
+        "month_offset": 3,
+        "cohort_size": 25762,
+        "active_customers": 3399,
+        "retention_pct": 13.19
+      },
+      {
+        "cohort_month": "2019-10-01",
+        "month_offset": 4,
+        "cohort_size": 25762,
+        "active_customers": 2692,
+        "retention_pct": 10.45
+      },
+      {
+        "cohort_month": "2019-11-01",
+        "month_offset": 0,
+        "cohort_size": 26761,
+        "active_customers": 26761,
+        "retention_pct": 100.0
+      },
+      {
+        "cohort_month": "2019-11-01",
+        "month_offset": 1,
+        "cohort_size": 26761,
+        "active_customers": 2618,
+        "retention_pct": 9.78
+      },
+      {
+        "cohort_month": "2019-11-01",
+        "month_offset": 2,
+        "cohort_size": 26761,
+        "active_customers": 2716,
+        "retention_pct": 10.15
+      },
+      {
+        "cohort_month": "2019-11-01",
+        "month_offset": 3,
+        "cohort_size": 26761,
+        "active_customers": 2119,
+        "retention_pct": 7.92
+      },
+      {
+        "cohort_month": "2019-12-01",
+        "month_offset": 0,
+        "cohort_size": 19702,
+        "active_customers": 19702,
+        "retention_pct": 100.0
+      },
+      {
+        "cohort_month": "2019-12-01",
+        "month_offset": 1,
+        "cohort_size": 19702,
+        "active_customers": 1678,
+        "retention_pct": 8.52
+      },
+      {
+        "cohort_month": "2019-12-01",
+        "month_offset": 2,
+        "cohort_size": 19702,
+        "active_customers": 1272,
+        "retention_pct": 6.46
+      },
+      {
+        "cohort_month": "2020-01-01",
+        "month_offset": 0,
+        "cohort_size": 20427,
+        "active_customers": 20427,
+        "retention_pct": 100.0
+      },
+      {
+        "cohort_month": "2020-01-01",
+        "month_offset": 1,
+        "cohort_size": 20427,
+        "active_customers": 1810,
+        "retention_pct": 8.86
+      },
+      {
+        "cohort_month": "2020-02-01",
+        "month_offset": 0,
+        "cohort_size": 17866,
+        "active_customers": 17866,
+        "retention_pct": 100.0
+      }
+    ],
+    "cohort_cumulative_revenue": [
+      {
+        "cohort_month": "2019-10-01",
+        "month_offset": 0,
+        "cohort_size": 25762,
+        "revenue": 1210921.55,
+        "cum_revenue_per_customer": 47.0
+      },
+      {
+        "cohort_month": "2019-10-01",
+        "month_offset": 1,
+        "cohort_size": 25762,
+        "revenue": 322555.13,
+        "cum_revenue_per_customer": 59.52
+      },
+      {
+        "cohort_month": "2019-10-01",
+        "month_offset": 2,
+        "cohort_size": 25762,
+        "revenue": 185734.07,
+        "cum_revenue_per_customer": 66.73
+      },
+      {
+        "cohort_month": "2019-10-01",
+        "month_offset": 3,
+        "cohort_size": 25762,
+        "revenue": 221541.73,
+        "cum_revenue_per_customer": 75.33
+      },
+      {
+        "cohort_month": "2019-10-01",
+        "month_offset": 4,
+        "cohort_size": 25762,
+        "revenue": 181333.7,
+        "cum_revenue_per_customer": 82.37
+      },
+      {
+        "cohort_month": "2019-11-01",
+        "month_offset": 0,
+        "cohort_size": 26761,
+        "revenue": 1208275.93,
+        "cum_revenue_per_customer": 45.15
+      },
+      {
+        "cohort_month": "2019-11-01",
+        "month_offset": 1,
+        "cohort_size": 26761,
+        "revenue": 126126.25,
+        "cum_revenue_per_customer": 49.86
+      },
+      {
+        "cohort_month": "2019-11-01",
+        "month_offset": 2,
+        "cohort_size": 26761,
+        "revenue": 152067.41,
+        "cum_revenue_per_customer": 55.55
+      },
+      {
+        "cohort_month": "2019-11-01",
+        "month_offset": 3,
+        "cohort_size": 26761,
+        "revenue": 118438.98,
+        "cum_revenue_per_customer": 59.97
+      },
+      {
+        "cohort_month": "2019-12-01",
+        "month_offset": 0,
+        "cohort_size": 19702,
+        "revenue": 765828.91,
+        "cum_revenue_per_customer": 38.87
+      },
+      {
+        "cohort_month": "2019-12-01",
+        "month_offset": 1,
+        "cohort_size": 19702,
+        "revenue": 82120.4,
+        "cum_revenue_per_customer": 43.04
+      },
+      {
+        "cohort_month": "2019-12-01",
+        "month_offset": 2,
+        "cohort_size": 19702,
+        "revenue": 61342.47,
+        "cum_revenue_per_customer": 46.15
+      },
+      {
+        "cohort_month": "2020-01-01",
+        "month_offset": 0,
+        "cohort_size": 20427,
+        "revenue": 866095.52,
+        "cum_revenue_per_customer": 42.4
+      },
+      {
+        "cohort_month": "2020-01-01",
+        "month_offset": 1,
+        "cohort_size": 20427,
+        "revenue": 97058.17,
+        "cum_revenue_per_customer": 47.15
+      },
+      {
+        "cohort_month": "2020-02-01",
+        "month_offset": 0,
+        "cohort_size": 17866,
+        "revenue": 748827.48,
+        "cum_revenue_per_customer": 41.91
+      }
+    ],
+    "visitor_retention_matrix": [
+      {
+        "first_seen_month": "2019-10-01",
+        "month_offset": 0,
+        "cohort_size": 399664,
+        "active_users": 399664,
+        "retention_pct": 100.0
+      },
+      {
+        "first_seen_month": "2019-10-01",
+        "month_offset": 1,
+        "cohort_size": 399664,
+        "active_users": 54796,
+        "retention_pct": 13.71
+      },
+      {
+        "first_seen_month": "2019-10-01",
+        "month_offset": 2,
+        "cohort_size": 399664,
+        "active_users": 36346,
+        "retention_pct": 9.09
+      },
+      {
+        "first_seen_month": "2019-10-01",
+        "month_offset": 3,
+        "cohort_size": 399664,
+        "active_users": 31750,
+        "retention_pct": 7.94
+      },
+      {
+        "first_seen_month": "2019-10-01",
+        "month_offset": 4,
+        "cohort_size": 399664,
+        "active_users": 26953,
+        "retention_pct": 6.74
+      },
+      {
+        "first_seen_month": "2019-11-01",
+        "month_offset": 0,
+        "cohort_size": 313436,
+        "active_users": 313436,
+        "retention_pct": 100.0
+      },
+      {
+        "first_seen_month": "2019-11-01",
+        "month_offset": 1,
+        "cohort_size": 313436,
+        "active_users": 34347,
+        "retention_pct": 10.96
+      },
+      {
+        "first_seen_month": "2019-11-01",
+        "month_offset": 2,
+        "cohort_size": 313436,
+        "active_users": 21942,
+        "retention_pct": 7.0
+      },
+      {
+        "first_seen_month": "2019-11-01",
+        "month_offset": 3,
+        "cohort_size": 313436,
+        "active_users": 17424,
+        "retention_pct": 5.56
+      },
+      {
+        "first_seen_month": "2019-12-01",
+        "month_offset": 0,
+        "cohort_size": 299461,
+        "active_users": 299461,
+        "retention_pct": 100.0
+      },
+      {
+        "first_seen_month": "2019-12-01",
+        "month_offset": 1,
+        "cohort_size": 299461,
+        "active_users": 27443,
+        "retention_pct": 9.16
+      },
+      {
+        "first_seen_month": "2019-12-01",
+        "month_offset": 2,
+        "cohort_size": 299461,
+        "active_users": 15609,
+        "retention_pct": 5.21
+      },
+      {
+        "first_seen_month": "2020-01-01",
+        "month_offset": 0,
+        "cohort_size": 328938,
+        "active_users": 328938,
+        "retention_pct": 100.0
+      },
+      {
+        "first_seen_month": "2020-01-01",
+        "month_offset": 1,
+        "cohort_size": 328938,
+        "active_users": 33210,
+        "retention_pct": 10.1
+      },
+      {
+        "first_seen_month": "2020-02-01",
+        "month_offset": 0,
+        "cohort_size": 297859,
+        "active_users": 297859,
+        "retention_pct": 100.0
+      }
+    ],
+    "order_frequency_distribution": [
+      {
+        "orders_bucket": "1",
+        "customers": 86412,
+        "customers_pct": 78.19,
+        "revenue": 3181138.15,
+        "revenue_pct": 50.11
+      },
+      {
+        "orders_bucket": "2",
+        "customers": 14381,
+        "customers_pct": 13.01,
+        "revenue": 1196477.34,
+        "revenue_pct": 18.85
+      },
+      {
+        "orders_bucket": "3",
+        "customers": 4812,
+        "customers_pct": 4.35,
+        "revenue": 648881.62,
+        "revenue_pct": 10.22
+      },
+      {
+        "orders_bucket": "4",
+        "customers": 2176,
+        "customers_pct": 1.97,
+        "revenue": 417864.41,
+        "revenue_pct": 6.58
+      },
+      {
+        "orders_bucket": "5+",
+        "customers": 2737,
+        "customers_pct": 2.48,
+        "revenue": 903906.18,
+        "revenue_pct": 14.24
+      }
+    ],
+    "repeat_by_first_order_value": [
+      {
+        "segment": "Q1 (lowest)",
+        "min_first_order_value": 0.13,
+        "max_first_order_value": 14.74,
+        "customers": 27640,
+        "repeat_rate_in_window_pct": 15.6,
+        "d30_eligible": 22460,
+        "d30_retained": 2289,
+        "d30_repeat_pct": 10.19,
+        "post_first_order_revenue_per_customer": 6.19
+      },
+      {
+        "segment": "Q2",
+        "min_first_order_value": 14.75,
+        "max_first_order_value": 27.07,
+        "customers": 27619,
+        "repeat_rate_in_window_pct": 19.5,
+        "d30_eligible": 22998,
+        "d30_retained": 2944,
+        "d30_repeat_pct": 12.8,
+        "post_first_order_revenue_per_customer": 10.44
+      },
+      {
+        "segment": "Q3",
+        "min_first_order_value": 27.08,
+        "max_first_order_value": 47.27,
+        "customers": 27633,
+        "repeat_rate_in_window_pct": 23.69,
+        "d30_eligible": 23185,
+        "d30_retained": 3539,
+        "d30_repeat_pct": 15.26,
+        "post_first_order_revenue_per_customer": 19.5
+      },
+      {
+        "segment": "Q4 (highest)",
+        "min_first_order_value": 47.28,
+        "max_first_order_value": 1566.81,
+        "customers": 27626,
+        "repeat_rate_in_window_pct": 28.46,
+        "d30_eligible": 23336,
+        "d30_retained": 4376,
+        "d30_repeat_pct": 18.75,
+        "post_first_order_revenue_per_customer": 38.32
+      }
+    ],
+    "repeat_by_first_basket_size": [
+      {
+        "segment": "1 item",
+        "customers": 13023,
+        "avg_first_order_value": 26.04,
+        "d30_eligible": 10515,
+        "d30_retained": 903,
+        "d30_repeat_pct": 8.59,
+        "repeat_rate_in_window_pct": 12.2
+      },
+      {
+        "segment": "2-3 items",
+        "customers": 25956,
+        "avg_first_order_value": 21.64,
+        "d30_eligible": 21338,
+        "d30_retained": 2313,
+        "d30_repeat_pct": 10.84,
+        "repeat_rate_in_window_pct": 16.38
+      },
+      {
+        "segment": "4-6 items",
+        "customers": 27377,
+        "avg_first_order_value": 28.77,
+        "d30_eligible": 22752,
+        "d30_retained": 3160,
+        "d30_repeat_pct": 13.89,
+        "repeat_rate_in_window_pct": 21.16
+      },
+      {
+        "segment": "7-10 items",
+        "customers": 19624,
+        "avg_first_order_value": 39.77,
+        "d30_eligible": 16454,
+        "d30_retained": 2689,
+        "d30_repeat_pct": 16.34,
+        "repeat_rate_in_window_pct": 25.37
+      },
+      {
+        "segment": "11+ items",
+        "customers": 24538,
+        "avg_first_order_value": 74.26,
+        "d30_eligible": 20920,
+        "d30_retained": 4083,
+        "d30_repeat_pct": 19.52,
+        "repeat_rate_in_window_pct": 30.54
+      }
+    ],
+    "repeat_by_first_order_category": [
+      {
+        "category_id": 1487580005754995573,
+        "customers": 1428,
+        "avg_first_order_value": 50.31,
+        "d30_eligible": 1166,
+        "d30_retained": 239,
+        "d30_repeat_pct": 20.5
+      },
+      {
+        "category_id": 1487580006317032337,
+        "customers": 3044,
+        "avg_first_order_value": 37.31,
+        "d30_eligible": 2565,
+        "d30_retained": 477,
+        "d30_repeat_pct": 18.6
+      },
+      {
+        "category_id": 1487580005092295511,
+        "customers": 7662,
+        "avg_first_order_value": 41.6,
+        "d30_eligible": 6539,
+        "d30_retained": 1186,
+        "d30_repeat_pct": 18.14
+      },
+      {
+        "category_id": 1487580005134238553,
+        "customers": 1231,
+        "avg_first_order_value": 43.8,
+        "d30_eligible": 1131,
+        "d30_retained": 200,
+        "d30_repeat_pct": 17.68
+      },
+      {
+        "category_id": 1487580006300255120,
+        "customers": 2732,
+        "avg_first_order_value": 134.67,
+        "d30_eligible": 2295,
+        "d30_retained": 403,
+        "d30_repeat_pct": 17.56
+      },
+      {
+        "category_id": 1487580005268456287,
+        "customers": 3681,
+        "avg_first_order_value": 38.07,
+        "d30_eligible": 3184,
+        "d30_retained": 558,
+        "d30_repeat_pct": 17.53
+      },
+      {
+        "category_id": 1487580005671109489,
+        "customers": 2357,
+        "avg_first_order_value": 35.18,
+        "d30_eligible": 2106,
+        "d30_retained": 360,
+        "d30_repeat_pct": 17.09
+      },
+      {
+        "category_id": 1487580005595612013,
+        "customers": 2546,
+        "avg_first_order_value": 38.45,
+        "d30_eligible": 2173,
+        "d30_retained": 355,
+        "d30_repeat_pct": 16.34
+      },
+      {
+        "category_id": 1487580006350586771,
+        "customers": 1375,
+        "avg_first_order_value": 78.95,
+        "d30_eligible": 1123,
+        "d30_retained": 183,
+        "d30_repeat_pct": 16.3
+      },
+      {
+        "category_id": 1602943681873052386,
+        "customers": 3309,
+        "avg_first_order_value": 39.46,
+        "d30_eligible": 2762,
+        "d30_retained": 446,
+        "d30_repeat_pct": 16.15
+      },
+      {
+        "category_id": 1487580007675986893,
+        "customers": 1430,
+        "avg_first_order_value": 37.39,
+        "d30_eligible": 1236,
+        "d30_retained": 198,
+        "d30_repeat_pct": 16.02
+      },
+      {
+        "category_id": 1783999063314661546,
+        "customers": 1251,
+        "avg_first_order_value": 35.74,
+        "d30_eligible": 1017,
+        "d30_retained": 161,
+        "d30_repeat_pct": 15.83
+      },
+      {
+        "category_id": 1487580009051717646,
+        "customers": 1773,
+        "avg_first_order_value": 65.88,
+        "d30_eligible": 1519,
+        "d30_retained": 237,
+        "d30_repeat_pct": 15.6
+      },
+      {
+        "category_id": 1487580005553668971,
+        "customers": 1969,
+        "avg_first_order_value": 38.78,
+        "d30_eligible": 1674,
+        "d30_retained": 259,
+        "d30_repeat_pct": 15.47
+      },
+      {
+        "category_id": 1487580013950664926,
+        "customers": 2684,
+        "avg_first_order_value": 50.3,
+        "d30_eligible": 2274,
+        "d30_retained": 325,
+        "d30_repeat_pct": 14.29
+      },
+      {
+        "category_id": 1487580013581566154,
+        "customers": 1329,
+        "avg_first_order_value": 31.33,
+        "d30_eligible": 1104,
+        "d30_retained": 151,
+        "d30_repeat_pct": 13.68
+      },
+      {
+        "category_id": 1487580005411062629,
+        "customers": 1312,
+        "avg_first_order_value": 53.4,
+        "d30_eligible": 1200,
+        "d30_retained": 134,
+        "d30_repeat_pct": 11.17
+      },
+      {
+        "category_id": 1487580012902088873,
+        "customers": 1415,
+        "avg_first_order_value": 34.52,
+        "d30_eligible": 1144,
+        "d30_retained": 127,
+        "d30_repeat_pct": 11.1
+      },
+      {
+        "category_id": 2151191071378375538,
+        "customers": 1265,
+        "avg_first_order_value": 36.74,
+        "d30_eligible": 1034,
+        "d30_retained": 111,
+        "d30_repeat_pct": 10.74
+      },
+      {
+        "category_id": 1487580013069861041,
+        "customers": 1782,
+        "avg_first_order_value": 33.98,
+        "d30_eligible": 1475,
+        "d30_retained": 137,
+        "d30_repeat_pct": 9.29
+      },
+      {
+        "category_id": 1487580008263189483,
+        "customers": 2142,
+        "avg_first_order_value": 27.67,
+        "d30_eligible": 1774,
+        "d30_retained": 164,
+        "d30_repeat_pct": 9.24
+      },
+      {
+        "category_id": 1487580013841613016,
+        "customers": 2835,
+        "avg_first_order_value": 17.99,
+        "d30_eligible": 2339,
+        "d30_retained": 214,
+        "d30_repeat_pct": 9.15
+      },
+      {
+        "category_id": 1487580008246412266,
+        "customers": 4502,
+        "avg_first_order_value": 27.11,
+        "d30_eligible": 3657,
+        "d30_retained": 316,
+        "d30_repeat_pct": 8.64
+      }
+    ],
+    "repeat_by_purchase_timing": [
+      {
+        "segment": "1: bought within 1h of first visit",
+        "customers": 31489,
+        "avg_first_order_value": 30.77,
+        "d30_eligible": 24468,
+        "d30_retained": 2050,
+        "d30_repeat_pct": 8.38
+      },
+      {
+        "segment": "2: bought 1h-7d after first visit",
+        "customers": 25628,
+        "avg_first_order_value": 43.0,
+        "d30_eligible": 20243,
+        "d30_retained": 2540,
+        "d30_repeat_pct": 12.55
+      },
+      {
+        "segment": "3: bought 7d+ after first visit",
+        "customers": 15111,
+        "avg_first_order_value": 42.4,
+        "d30_eligible": 10213,
+        "d30_retained": 1646,
+        "d30_repeat_pct": 16.12
+      }
+    ],
+    "repeat_by_value_and_basket": [
+      {
+        "value_half": "above-median value",
+        "basket_half": "above-median items",
+        "median_value": 27.53,
+        "median_items": 5.0,
+        "d30_eligible": 33153,
+        "d30_retained": 6205,
+        "d30_repeat_pct": 18.72,
+        "avg_first_order_value": 66.39,
+        "avg_first_order_items": 14.78
+      },
+      {
+        "value_half": "above-median value",
+        "basket_half": "at/below-median items",
+        "median_value": 27.53,
+        "median_items": 5.0,
+        "d30_eligible": 12836,
+        "d30_retained": 1646,
+        "d30_repeat_pct": 12.82,
+        "avg_first_order_value": 52.52,
+        "avg_first_order_items": 3.07
+      },
+      {
+        "value_half": "at/below-median value",
+        "basket_half": "above-median items",
+        "median_value": 27.53,
+        "median_items": 5.0,
+        "d30_eligible": 10470,
+        "d30_retained": 1541,
+        "d30_repeat_pct": 14.72,
+        "avg_first_order_value": 18.8,
+        "avg_first_order_items": 8.31
+      },
+      {
+        "value_half": "at/below-median value",
+        "basket_half": "at/below-median items",
+        "median_value": 27.53,
+        "median_items": 5.0,
+        "d30_eligible": 35520,
+        "d30_retained": 3756,
+        "d30_repeat_pct": 10.57,
+        "avg_first_order_value": 14.5,
+        "avg_first_order_items": 2.75
+      }
+    ],
+    "rfm_segment_definitions": [
+      {
+        "rfm_segment": "1 Champions",
+        "rule": "F >= 3 and last order <= 30 days ago"
+      },
+      {
+        "rfm_segment": "2 Active repeaters",
+        "rule": "F >= 2 and last order <= 60 days ago (not Champions)"
+      },
+      {
+        "rfm_segment": "3 At-risk repeaters",
+        "rule": "F >= 2 and last order > 60 days ago"
+      },
+      {
+        "rfm_segment": "4 Recent one-timers",
+        "rule": "F = 1 and order <= 30 days ago"
+      },
+      {
+        "rfm_segment": "5 Lapsing one-timers",
+        "rule": "F = 1 and order 31-90 days ago"
+      },
+      {
+        "rfm_segment": "6 Dormant one-timers",
+        "rule": "F = 1 and order > 90 days ago"
+      }
+    ],
+    "rfm_segment_summary": [
+      {
+        "rfm_segment": "1 Champions",
+        "customers": 5111,
+        "customers_pct": 4.62,
+        "revenue": 1181815.49,
+        "revenue_pct": 18.62,
+        "avg_orders": 4.94,
+        "aov": 46.77,
+        "revenue_per_customer": 231.23,
+        "avg_recency_days": 13.0
+      },
+      {
+        "rfm_segment": "2 Active repeaters",
+        "customers": 10537,
+        "customers_pct": 9.53,
+        "revenue": 1124693.39,
+        "revenue_pct": 17.72,
+        "avg_orders": 2.46,
+        "aov": 43.39,
+        "revenue_per_customer": 106.74,
+        "avg_recency_days": 31.0
+      },
+      {
+        "rfm_segment": "3 At-risk repeaters",
+        "customers": 8458,
+        "customers_pct": 7.65,
+        "revenue": 860620.67,
+        "revenue_pct": 13.56,
+        "avg_orders": 2.39,
+        "aov": 42.61,
+        "revenue_per_customer": 101.75,
+        "avg_recency_days": 94.8
+      },
+      {
+        "rfm_segment": "4 Recent one-timers",
+        "customers": 17106,
+        "customers_pct": 15.48,
+        "revenue": 634154.75,
+        "revenue_pct": 9.99,
+        "avg_orders": 1.0,
+        "aov": 37.07,
+        "revenue_per_customer": 37.07,
+        "avg_recency_days": 15.1
+      },
+      {
+        "rfm_segment": "5 Lapsing one-timers",
+        "customers": 32414,
+        "customers_pct": 29.33,
+        "revenue": 1165649.0,
+        "revenue_pct": 18.36,
+        "avg_orders": 1.0,
+        "aov": 35.96,
+        "revenue_per_customer": 35.96,
+        "avg_recency_days": 59.1
+      },
+      {
+        "rfm_segment": "6 Dormant one-timers",
+        "customers": 36892,
+        "customers_pct": 33.38,
+        "revenue": 1381334.4,
+        "revenue_pct": 21.76,
+        "avg_orders": 1.0,
+        "aov": 37.44,
+        "revenue_per_customer": 37.44,
+        "avg_recency_days": 118.9
+      }
+    ],
+    "value_tier_summary": [
+      {
+        "m_score": 4,
+        "min_spend": 61.54,
+        "max_spend": 3769.49,
+        "customers": 27627,
+        "revenue_pct": 65.19,
+        "avg_orders": 2.36,
+        "repeat_rate_pct": 57.47,
+        "aov": 63.53
+      },
+      {
+        "m_score": 3,
+        "min_spend": 33.21,
+        "max_spend": 61.53,
+        "customers": 27625,
+        "revenue_pct": 19.67,
+        "avg_orders": 1.23,
+        "repeat_rate_pct": 18.29,
+        "aov": 36.72
+      },
+      {
+        "m_score": 2,
+        "min_spend": 16.27,
+        "max_spend": 33.2,
+        "customers": 27636,
+        "revenue_pct": 10.35,
+        "avg_orders": 1.11,
+        "repeat_rate_pct": 10.31,
+        "aov": 21.44
+      },
+      {
+        "m_score": 1,
+        "min_spend": 0.13,
+        "max_spend": 16.26,
+        "customers": 27630,
+        "revenue_pct": 4.79,
+        "avg_orders": 1.01,
+        "repeat_rate_pct": 1.18,
+        "aov": 10.86
+      }
+    ],
+    "frequency_recency_grid": [
+      {
+        "f_score": 4,
+        "r_score": 4,
+        "customers": 3146,
+        "revenue": 918360.67
+      },
+      {
+        "f_score": 4,
+        "r_score": 3,
+        "customers": 1108,
+        "revenue": 261291.91
+      },
+      {
+        "f_score": 4,
+        "r_score": 2,
+        "customers": 414,
+        "revenue": 89533.68
+      },
+      {
+        "f_score": 4,
+        "r_score": 1,
+        "customers": 245,
+        "revenue": 52584.33
+      },
+      {
+        "f_score": 3,
+        "r_score": 4,
+        "customers": 1965,
+        "revenue": 263454.82
+      },
+      {
+        "f_score": 3,
+        "r_score": 3,
+        "customers": 1452,
+        "revenue": 198516.97
+      },
+      {
+        "f_score": 3,
+        "r_score": 2,
+        "customers": 720,
+        "revenue": 90074.38
+      },
+      {
+        "f_score": 3,
+        "r_score": 1,
+        "customers": 675,
+        "revenue": 96835.45
+      },
+      {
+        "f_score": 2,
+        "r_score": 4,
+        "customers": 4334,
+        "revenue": 368893.14
+      },
+      {
+        "f_score": 2,
+        "r_score": 3,
+        "customers": 3643,
+        "revenue": 295991.37
+      },
+      {
+        "f_score": 2,
+        "r_score": 2,
+        "customers": 2646,
+        "revenue": 204498.39
+      },
+      {
+        "f_score": 2,
+        "r_score": 1,
+        "customers": 3758,
+        "revenue": 327094.44
+      },
+      {
+        "f_score": 1,
+        "r_score": 4,
+        "customers": 17106,
+        "revenue": 634154.75
+      },
+      {
+        "f_score": 1,
+        "r_score": 3,
+        "customers": 16719,
+        "revenue": 622147.23
+      },
+      {
+        "f_score": 1,
+        "r_score": 2,
+        "customers": 15695,
+        "revenue": 543501.77
+      },
+      {
+        "f_score": 1,
+        "r_score": 1,
+        "customers": 36892,
+        "revenue": 1381334.4
+      }
+    ],
+    "activity_status": [
+      {
+        "status": "active (ordered in last 30d)",
+        "customers": 26551,
+        "customers_pct": 24.02,
+        "revenue_pct": 34.42
+      },
+      {
+        "status": "inactive (no order in last 30d)",
+        "customers": 83967,
+        "customers_pct": 75.98,
+        "revenue_pct": 65.58
+      }
+    ]
+  },
+  "funnel": {
+    "session_viewed": {
+      "value": 4280999,
+      "source": "sql/03_funnel_analysis.sql#funnel_session_stages"
+    },
+    "session_carted": {
+      "value": 788439,
+      "source": "sql/03_funnel_analysis.sql#funnel_session_stages"
+    },
+    "session_purchased": {
+      "value": 106517,
+      "source": "sql/03_funnel_analysis.sql#funnel_session_stages"
+    },
+    "session_view_to_cart_pct": {
+      "value": 18.42,
+      "source": "sql/03_funnel_analysis.sql#funnel_session_stages"
+    },
+    "session_cart_to_purchase_pct": {
+      "value": 13.51,
+      "source": "sql/03_funnel_analysis.sql#funnel_session_stages"
+    },
+    "session_view_to_purchase_pct": {
+      "value": 2.49,
+      "source": "sql/03_funnel_analysis.sql#funnel_session_stages"
+    },
+    "session_largest_dropoff_stage": {
+      "value": "Added to cart -> Purchased",
+      "source": "sql/03_funnel_analysis.sql#funnel_session_stages",
+      "note": "session-level; the step with the highest step_drop_off_pct"
+    },
+    "session_largest_dropoff_pct": {
+      "value": 86.49,
+      "source": "sql/03_funnel_analysis.sql#funnel_session_stages"
+    },
+    "session_largest_dropoff_sessions": {
+      "value": 681922,
+      "source": "sql/03_funnel_analysis.sql#funnel_session_stages"
+    },
+    "sessions": {
+      "value": 4536271,
+      "source": "sql/03_funnel_analysis.sql#funnel_session_summary"
+    },
+    "sessions_with_purchase": {
+      "value": 155617,
+      "source": "sql/03_funnel_analysis.sql#funnel_session_summary"
+    },
+    "session_conversion_rate_pct": {
+      "value": 3.431,
+      "source": "sql/03_funnel_analysis.sql#funnel_session_summary"
+    },
+    "purchase_sessions_outside_nested_funnel": {
+      "value": 49100,
+      "source": "sql/03_funnel_analysis.sql#funnel_session_summary"
+    },
+    "purchase_sessions_outside_nested_funnel_pct": {
+      "value": 31.55,
+      "source": "sql/03_funnel_analysis.sql#funnel_session_summary"
+    },
+    "sessions_without_view": {
+      "value": 255272,
+      "source": "sql/03_funnel_analysis.sql#funnel_session_summary"
+    },
+    "user_viewed": {
+      "value": 1597754,
+      "source": "sql/03_funnel_analysis.sql#funnel_user_stages"
+    },
+    "user_carted": {
+      "value": 358026,
+      "source": "sql/03_funnel_analysis.sql#funnel_user_stages"
+    },
+    "user_purchased": {
+      "value": 104757,
+      "source": "sql/03_funnel_analysis.sql#funnel_user_stages"
+    },
+    "user_view_to_cart_pct": {
+      "value": 22.41,
+      "source": "sql/03_funnel_analysis.sql#funnel_user_stages"
+    },
+    "user_cart_to_purchase_pct": {
+      "value": 29.26,
+      "source": "sql/03_funnel_analysis.sql#funnel_user_stages"
+    },
+    "user_view_to_purchase_pct": {
+      "value": 6.56,
+      "source": "sql/03_funnel_analysis.sql#funnel_user_stages"
+    },
+    "user_largest_dropoff_stage": {
+      "value": "Viewed a product -> Added to cart",
+      "source": "sql/03_funnel_analysis.sql#funnel_user_stages",
+      "note": "user-level (whole window); the step with the highest step_drop_off_pct"
+    },
+    "user_largest_dropoff_pct": {
+      "value": 77.59,
+      "source": "sql/03_funnel_analysis.sql#funnel_user_stages"
+    },
+    "user_largest_dropoff_users": {
+      "value": 1239728,
+      "source": "sql/03_funnel_analysis.sql#funnel_user_stages"
+    },
+    "new_view_to_cart_pct": {
+      "value": 16.53,
+      "source": "sql/03_funnel_analysis.sql#funnel_visitor_type_nov_feb",
+      "note": "user-months Nov 2019-Feb 2020 pooled"
+    },
+    "new_cart_to_purchase_pct": {
+      "value": 28.5,
+      "source": "sql/03_funnel_analysis.sql#funnel_visitor_type_nov_feb",
+      "note": "user-months Nov 2019-Feb 2020 pooled"
+    },
+    "new_view_to_purchase_pct": {
+      "value": 4.71,
+      "source": "sql/03_funnel_analysis.sql#funnel_visitor_type_nov_feb",
+      "note": "user-months Nov 2019-Feb 2020 pooled"
+    },
+    "returning_view_to_cart_pct": {
+      "value": 40.75,
+      "source": "sql/03_funnel_analysis.sql#funnel_visitor_type_nov_feb",
+      "note": "user-months Nov 2019-Feb 2020 pooled"
+    },
+    "returning_cart_to_purchase_pct": {
+      "value": 39.95,
+      "source": "sql/03_funnel_analysis.sql#funnel_visitor_type_nov_feb",
+      "note": "user-months Nov 2019-Feb 2020 pooled"
+    },
+    "returning_view_to_purchase_pct": {
+      "value": 16.28,
+      "source": "sql/03_funnel_analysis.sql#funnel_visitor_type_nov_feb",
+      "note": "user-months Nov 2019-Feb 2020 pooled"
+    },
+    "view_to_cart_pct_price_lt2": {
+      "value": 30.88,
+      "source": "sql/03_funnel_analysis.sql#funnel_by_price_band"
+    },
+    "cart_to_purchase_pct_price_lt2": {
+      "value": 33.29,
+      "source": "sql/03_funnel_analysis.sql#funnel_by_price_band"
+    },
+    "view_to_cart_pct_price_2_5": {
+      "value": 25.64,
+      "source": "sql/03_funnel_analysis.sql#funnel_by_price_band"
+    },
+    "cart_to_purchase_pct_price_2_5": {
+      "value": 28.83,
+      "source": "sql/03_funnel_analysis.sql#funnel_by_price_band"
+    },
+    "view_to_cart_pct_price_5_10": {
+      "value": 21.45,
+      "source": "sql/03_funnel_analysis.sql#funnel_by_price_band"
+    },
+    "cart_to_purchase_pct_price_5_10": {
+      "value": 28.61,
+      "source": "sql/03_funnel_analysis.sql#funnel_by_price_band"
+    },
+    "view_to_cart_pct_price_10_25": {
+      "value": 15.58,
+      "source": "sql/03_funnel_analysis.sql#funnel_by_price_band"
+    },
+    "cart_to_purchase_pct_price_10_25": {
+      "value": 29.71,
+      "source": "sql/03_funnel_analysis.sql#funnel_by_price_band"
+    },
+    "view_to_cart_pct_price_25plus": {
+      "value": 7.92,
+      "source": "sql/03_funnel_analysis.sql#funnel_by_price_band"
+    },
+    "cart_to_purchase_pct_price_25plus": {
+      "value": 25.84,
+      "source": "sql/03_funnel_analysis.sql#funnel_by_price_band"
+    },
+    "highest_view_to_cart_category": {
+      "value": "1487580007675986893",
+      "source": "sql/03_funnel_analysis.sql#funnel_by_category",
+      "note": "among the 10 categories with the most viewed (user, product) pairs"
+    },
+    "highest_view_to_cart_category_pct": {
+      "value": 34.93,
+      "source": "sql/03_funnel_analysis.sql#funnel_by_category",
+      "note": "among the 10 categories with the most viewed (user, product) pairs"
+    },
+    "lowest_view_to_cart_category": {
+      "value": "1487580006300255120",
+      "source": "sql/03_funnel_analysis.sql#funnel_by_category",
+      "note": "among the 10 categories with the most viewed (user, product) pairs"
+    },
+    "lowest_view_to_cart_category_pct": {
+      "value": 6.61,
+      "source": "sql/03_funnel_analysis.sql#funnel_by_category",
+      "note": "among the 10 categories with the most viewed (user, product) pairs"
+    },
+    "carted_pairs": {
+      "value": 4479276,
+      "source": "sql/03_funnel_analysis.sql#cart_abandonment"
+    },
+    "carted_and_purchased": {
+      "value": 1129944,
+      "source": "sql/03_funnel_analysis.sql#cart_abandonment"
+    },
+    "carted_not_purchased": {
+      "value": 3349332,
+      "source": "sql/03_funnel_analysis.sql#cart_abandonment"
+    },
+    "cart_abandonment_pct": {
+      "value": 74.77,
+      "source": "sql/03_funnel_analysis.sql#cart_abandonment"
+    },
+    "abandoned_with_explicit_remove": {
+      "value": 1934614,
+      "source": "sql/03_funnel_analysis.sql#cart_abandonment"
+    },
+    "abandoned_with_remove_pct": {
+      "value": 57.76,
+      "source": "sql/03_funnel_analysis.sql#cart_abandonment"
+    },
+    "abandoned_cart_value": {
+      "value": 18078374.96,
+      "source": "sql/03_funnel_analysis.sql#cart_abandonment"
+    },
+    "gmv": {
+      "value": 6348267.7,
+      "source": "sql/03_funnel_analysis.sql#cart_abandonment"
+    },
+    "abandoned_value_to_gmv_ratio": {
+      "value": 2.85,
+      "source": "sql/03_funnel_analysis.sql#cart_abandonment"
+    }
+  },
+  "retention": {
+    "d7_eligible": {
+      "value": 106409,
+      "source": "sql/04_cohort_retention.sql#cohort_dn_retention"
+    },
+    "d7_retained": {
+      "value": 5954,
+      "source": "sql/04_cohort_retention.sql#cohort_dn_retention"
+    },
+    "d7_retention_pct": {
+      "value": 5.6,
+      "source": "sql/04_cohort_retention.sql#cohort_dn_retention"
+    },
+    "d30_eligible": {
+      "value": 91979,
+      "source": "sql/04_cohort_retention.sql#cohort_dn_retention"
+    },
+    "d30_retained": {
+      "value": 13148,
+      "source": "sql/04_cohort_retention.sql#cohort_dn_retention"
+    },
+    "d30_retention_pct": {
+      "value": 14.29,
+      "source": "sql/04_cohort_retention.sql#cohort_dn_retention"
+    },
+    "m1_retention_pct_2019-10": {
+      "value": 18.49,
+      "source": "sql/04_cohort_retention.sql#cohort_retention_matrix"
+    },
+    "m1_retention_pct_2019-11": {
+      "value": 9.78,
+      "source": "sql/04_cohort_retention.sql#cohort_retention_matrix"
+    },
+    "m1_retention_pct_2019-12": {
+      "value": 8.52,
+      "source": "sql/04_cohort_retention.sql#cohort_retention_matrix"
+    },
+    "m1_retention_pct_2020-01": {
+      "value": 8.86,
+      "source": "sql/04_cohort_retention.sql#cohort_retention_matrix"
+    },
+    "best_cohort_m1": {
+      "value": "2019-10",
+      "source": "sql/04_cohort_retention.sql#cohort_retention_matrix",
+      "note": "M1 retention, cohorts with an observable month 1"
+    },
+    "best_cohort_m1_pct": {
+      "value": 18.49,
+      "source": "sql/04_cohort_retention.sql#cohort_retention_matrix",
+      "note": "M1 retention, cohorts with an observable month 1"
+    },
+    "worst_cohort_m1": {
+      "value": "2019-12",
+      "source": "sql/04_cohort_retention.sql#cohort_retention_matrix",
+      "note": "M1 retention, cohorts with an observable month 1"
+    },
+    "worst_cohort_m1_pct": {
+      "value": 8.52,
+      "source": "sql/04_cohort_retention.sql#cohort_retention_matrix",
+      "note": "M1 retention, cohorts with an observable month 1"
+    },
+    "best_cohort_m1_excl_oct": {
+      "value": "2019-11",
+      "source": "sql/04_cohort_retention.sql#cohort_retention_matrix",
+      "note": "M1 retention, cohorts with an observable month 1; excludes the left-censored 2019-10 cohort"
+    },
+    "best_cohort_m1_pct_excl_oct": {
+      "value": 9.78,
+      "source": "sql/04_cohort_retention.sql#cohort_retention_matrix",
+      "note": "M1 retention, cohorts with an observable month 1; excludes the left-censored 2019-10 cohort"
+    },
+    "worst_cohort_m1_excl_oct": {
+      "value": "2019-12",
+      "source": "sql/04_cohort_retention.sql#cohort_retention_matrix",
+      "note": "M1 retention, cohorts with an observable month 1; excludes the left-censored 2019-10 cohort"
+    },
+    "worst_cohort_m1_pct_excl_oct": {
+      "value": 8.52,
+      "source": "sql/04_cohort_retention.sql#cohort_retention_matrix",
+      "note": "M1 retention, cohorts with an observable month 1; excludes the left-censored 2019-10 cohort"
+    },
+    "d30_retention_pct_2019-10": {
+      "value": 18.07,
+      "source": "sql/04_cohort_retention.sql#cohort_dn_retention"
+    },
+    "d30_retention_pct_2019-11": {
+      "value": 14.68,
+      "source": "sql/04_cohort_retention.sql#cohort_dn_retention"
+    },
+    "d30_retention_pct_2019-12": {
+      "value": 10.34,
+      "source": "sql/04_cohort_retention.sql#cohort_dn_retention"
+    },
+    "d30_retention_pct_2020-01": {
+      "value": 12.79,
+      "source": "sql/04_cohort_retention.sql#cohort_dn_retention"
+    },
+    "d7_retention_pct_2019-10": {
+      "value": 6.08,
+      "source": "sql/04_cohort_retention.sql#cohort_dn_retention"
+    },
+    "d7_retention_pct_2019-11": {
+      "value": 5.88,
+      "source": "sql/04_cohort_retention.sql#cohort_dn_retention"
+    },
+    "d7_retention_pct_2019-12": {
+      "value": 4.9,
+      "source": "sql/04_cohort_retention.sql#cohort_dn_retention"
+    },
+    "d7_retention_pct_2020-01": {
+      "value": 5.55,
+      "source": "sql/04_cohort_retention.sql#cohort_dn_retention"
+    },
+    "d7_retention_pct_2020-02": {
+      "value": 5.2,
+      "source": "sql/04_cohort_retention.sql#cohort_dn_retention"
+    }
+  },
+  "repeat": {
+    "customers": {
+      "value": 110518,
+      "source": "sql/05_repeat_purchase.sql#repeat_summary"
+    },
+    "one_time_customers": {
+      "value": 86412,
+      "source": "sql/05_repeat_purchase.sql#repeat_summary"
+    },
+    "customers_2plus": {
+      "value": 24106,
+      "source": "sql/05_repeat_purchase.sql#repeat_summary"
+    },
+    "customers_3plus": {
+      "value": 9725,
+      "source": "sql/05_repeat_purchase.sql#repeat_summary"
+    },
+    "one_time_pct": {
+      "value": 78.19,
+      "source": "sql/05_repeat_purchase.sql#repeat_summary"
+    },
+    "repeat_rate_pct": {
+      "value": 21.81,
+      "source": "sql/05_repeat_purchase.sql#repeat_summary"
+    },
+    "rate_3plus_pct": {
+      "value": 8.8,
+      "source": "sql/05_repeat_purchase.sql#repeat_summary"
+    },
+    "avg_orders_per_repeat_customer": {
+      "value": 2.961,
+      "source": "sql/05_repeat_purchase.sql#repeat_summary"
+    },
+    "revenue_share_repeat_customers_pct": {
+      "value": 49.89,
+      "source": "sql/05_repeat_purchase.sql#repeat_summary"
+    },
+    "repeat_orders": {
+      "value": 47275,
+      "source": "sql/05_repeat_purchase.sql#repeat_summary"
+    },
+    "repeat_orders_pct_of_orders": {
+      "value": 29.96,
+      "source": "sql/05_repeat_purchase.sql#repeat_summary"
+    },
+    "revenue_share_repeat_orders_pct": {
+      "value": 32.4,
+      "source": "sql/05_repeat_purchase.sql#repeat_summary"
+    },
+    "median_days_to_second_order": {
+      "value": 21.86,
+      "source": "sql/05_repeat_purchase.sql#time_to_second_order"
+    },
+    "second_order_p25_days": {
+      "value": 6.94,
+      "source": "sql/05_repeat_purchase.sql#time_to_second_order"
+    },
+    "second_order_p75_days": {
+      "value": 45.17,
+      "source": "sql/05_repeat_purchase.sql#time_to_second_order"
+    },
+    "second_order_within_1d_pct": {
+      "value": 11.52,
+      "source": "sql/05_repeat_purchase.sql#time_to_second_order"
+    },
+    "second_order_within_7d_pct": {
+      "value": 25.31,
+      "source": "sql/05_repeat_purchase.sql#time_to_second_order"
+    },
+    "second_order_within_30d_pct": {
+      "value": 60.49,
+      "source": "sql/05_repeat_purchase.sql#time_to_second_order"
+    },
+    "d30_repeat_q1_pct": {
+      "value": 10.19,
+      "source": "sql/05_repeat_purchase.sql#repeat_by_first_order_value"
+    },
+    "d30_repeat_q4_pct": {
+      "value": 18.75,
+      "source": "sql/05_repeat_purchase.sql#repeat_by_first_order_value"
+    },
+    "first_order_value_q1_max": {
+      "value": 14.74,
+      "source": "sql/05_repeat_purchase.sql#repeat_by_first_order_value"
+    },
+    "first_order_value_q4_min": {
+      "value": 47.28,
+      "source": "sql/05_repeat_purchase.sql#repeat_by_first_order_value"
+    },
+    "d30_repeat_pct_high_value_many_items": {
+      "value": 18.72,
+      "source": "sql/05_repeat_purchase.sql#repeat_by_value_and_basket",
+      "note": "split at median first-order value 27.53 and median items 5.0"
+    },
+    "d30_repeat_pct_high_value_few_items": {
+      "value": 12.82,
+      "source": "sql/05_repeat_purchase.sql#repeat_by_value_and_basket",
+      "note": "split at median first-order value 27.53 and median items 5.0"
+    },
+    "d30_repeat_pct_low_value_many_items": {
+      "value": 14.72,
+      "source": "sql/05_repeat_purchase.sql#repeat_by_value_and_basket",
+      "note": "split at median first-order value 27.53 and median items 5.0"
+    },
+    "d30_repeat_pct_low_value_few_items": {
+      "value": 10.57,
+      "source": "sql/05_repeat_purchase.sql#repeat_by_value_and_basket",
+      "note": "split at median first-order value 27.53 and median items 5.0"
+    },
+    "d30_repeat_pct_basket_1_item": {
+      "value": 8.59,
+      "source": "sql/05_repeat_purchase.sql#repeat_by_first_basket_size"
+    },
+    "d30_repeat_pct_basket_2-3_items": {
+      "value": 10.84,
+      "source": "sql/05_repeat_purchase.sql#repeat_by_first_basket_size"
+    },
+    "d30_repeat_pct_basket_4-6_items": {
+      "value": 13.89,
+      "source": "sql/05_repeat_purchase.sql#repeat_by_first_basket_size"
+    },
+    "d30_repeat_pct_basket_7-10_items": {
+      "value": 16.34,
+      "source": "sql/05_repeat_purchase.sql#repeat_by_first_basket_size"
+    },
+    "d30_repeat_pct_basket_11plus_items": {
+      "value": 19.52,
+      "source": "sql/05_repeat_purchase.sql#repeat_by_first_basket_size"
+    },
+    "d30_repeat_pct_timing_1": {
+      "value": 8.38,
+      "source": "sql/05_repeat_purchase.sql#repeat_by_purchase_timing",
+      "note": "bought within 1h of first visit"
+    },
+    "d30_repeat_pct_timing_2": {
+      "value": 12.55,
+      "source": "sql/05_repeat_purchase.sql#repeat_by_purchase_timing",
+      "note": "bought 1h-7d after first visit"
+    },
+    "d30_repeat_pct_timing_3": {
+      "value": 16.12,
+      "source": "sql/05_repeat_purchase.sql#repeat_by_purchase_timing",
+      "note": "bought 7d+ after first visit"
+    },
+    "best_first_category": {
+      "value": "1487580005754995573",
+      "source": "sql/05_repeat_purchase.sql#repeat_by_first_order_category"
+    },
+    "best_first_category_d30_pct": {
+      "value": 20.5,
+      "source": "sql/05_repeat_purchase.sql#repeat_by_first_order_category"
+    },
+    "worst_first_category": {
+      "value": "1487580008246412266",
+      "source": "sql/05_repeat_purchase.sql#repeat_by_first_order_category"
+    },
+    "worst_first_category_d30_pct": {
+      "value": 8.64,
+      "source": "sql/05_repeat_purchase.sql#repeat_by_first_order_category"
+    }
+  },
+  "segments": {
+    "champions_customers": {
+      "value": 5111,
+      "source": "sql/06_customer_segmentation.sql#rfm_segment_summary"
+    },
+    "champions_customers_pct": {
+      "value": 4.62,
+      "source": "sql/06_customer_segmentation.sql#rfm_segment_summary"
+    },
+    "champions_revenue_pct": {
+      "value": 18.62,
+      "source": "sql/06_customer_segmentation.sql#rfm_segment_summary"
+    },
+    "champions_aov": {
+      "value": 46.77,
+      "source": "sql/06_customer_segmentation.sql#rfm_segment_summary"
+    },
+    "active_repeaters_customers": {
+      "value": 10537,
+      "source": "sql/06_customer_segmentation.sql#rfm_segment_summary"
+    },
+    "active_repeaters_customers_pct": {
+      "value": 9.53,
+      "source": "sql/06_customer_segmentation.sql#rfm_segment_summary"
+    },
+    "active_repeaters_revenue_pct": {
+      "value": 17.72,
+      "source": "sql/06_customer_segmentation.sql#rfm_segment_summary"
+    },
+    "active_repeaters_aov": {
+      "value": 43.39,
+      "source": "sql/06_customer_segmentation.sql#rfm_segment_summary"
+    },
+    "at_risk_repeaters_customers": {
+      "value": 8458,
+      "source": "sql/06_customer_segmentation.sql#rfm_segment_summary"
+    },
+    "at_risk_repeaters_customers_pct": {
+      "value": 7.65,
+      "source": "sql/06_customer_segmentation.sql#rfm_segment_summary"
+    },
+    "at_risk_repeaters_revenue_pct": {
+      "value": 13.56,
+      "source": "sql/06_customer_segmentation.sql#rfm_segment_summary"
+    },
+    "at_risk_repeaters_aov": {
+      "value": 42.61,
+      "source": "sql/06_customer_segmentation.sql#rfm_segment_summary"
+    },
+    "recent_one_timers_customers": {
+      "value": 17106,
+      "source": "sql/06_customer_segmentation.sql#rfm_segment_summary"
+    },
+    "recent_one_timers_customers_pct": {
+      "value": 15.48,
+      "source": "sql/06_customer_segmentation.sql#rfm_segment_summary"
+    },
+    "recent_one_timers_revenue_pct": {
+      "value": 9.99,
+      "source": "sql/06_customer_segmentation.sql#rfm_segment_summary"
+    },
+    "recent_one_timers_aov": {
+      "value": 37.07,
+      "source": "sql/06_customer_segmentation.sql#rfm_segment_summary"
+    },
+    "lapsing_one_timers_customers": {
+      "value": 32414,
+      "source": "sql/06_customer_segmentation.sql#rfm_segment_summary"
+    },
+    "lapsing_one_timers_customers_pct": {
+      "value": 29.33,
+      "source": "sql/06_customer_segmentation.sql#rfm_segment_summary"
+    },
+    "lapsing_one_timers_revenue_pct": {
+      "value": 18.36,
+      "source": "sql/06_customer_segmentation.sql#rfm_segment_summary"
+    },
+    "lapsing_one_timers_aov": {
+      "value": 35.96,
+      "source": "sql/06_customer_segmentation.sql#rfm_segment_summary"
+    },
+    "dormant_one_timers_customers": {
+      "value": 36892,
+      "source": "sql/06_customer_segmentation.sql#rfm_segment_summary"
+    },
+    "dormant_one_timers_customers_pct": {
+      "value": 33.38,
+      "source": "sql/06_customer_segmentation.sql#rfm_segment_summary"
+    },
+    "dormant_one_timers_revenue_pct": {
+      "value": 21.76,
+      "source": "sql/06_customer_segmentation.sql#rfm_segment_summary"
+    },
+    "dormant_one_timers_aov": {
+      "value": 37.44,
+      "source": "sql/06_customer_segmentation.sql#rfm_segment_summary"
+    },
+    "top_spend_quartile_revenue_pct": {
+      "value": 65.19,
+      "source": "sql/06_customer_segmentation.sql#value_tier_summary"
+    },
+    "top_spend_quartile_repeat_rate_pct": {
+      "value": 57.47,
+      "source": "sql/06_customer_segmentation.sql#value_tier_summary"
+    },
+    "active_last_30d_customers_pct": {
+      "value": 24.02,
+      "source": "sql/06_customer_segmentation.sql#activity_status"
+    },
+    "active_last_30d_revenue_pct": {
+      "value": 34.42,
+      "source": "sql/06_customer_segmentation.sql#activity_status"
+    }
+  },
+  "stats": {
+    "d30_repeat_q4_vs_q1_first_order_value": {
+      "question": "Do customers with a top-quartile first order repeat within 30 days more than bottom-quartile?",
+      "test": "two-proportion z-test",
+      "a": "Q4 (highest)",
+      "b": "Q1 (lowest)",
+      "inputs": "sql/05_repeat_purchase.sql#repeat_by_first_order_value",
+      "rate_a_pct": 18.75,
+      "rate_b_pct": 10.19,
+      "diff_pp": 8.56,
+      "ci95_pp": [
+        7.92,
+        9.2
+      ],
+      "z": 25.97,
+      "p_value": 1.07e-148,
+      "n_a": 23336,
+      "n_b": 22460,
+      "relative_lift_pct": 84.0
+    },
+    "d30_repeat_across_first_order_value_quartiles": {
+      "question": "Does D30 repeat rate differ across the four first-order-value quartiles?",
+      "test": "chi-square test of independence",
+      "chi2": 746.8,
+      "dof": 3,
+      "p_value": 1.5e-161,
+      "inputs": "sql/05_repeat_purchase.sql#repeat_by_first_order_value"
+    },
+    "cart_to_purchase_returning_vs_new": {
+      "question": "Do returning visitors convert cart -> purchase more than new visitors (Nov-Feb)?",
+      "test": "two-proportion z-test",
+      "a": "returning",
+      "b": "new",
+      "inputs": "sql/03_funnel_analysis.sql#funnel_visitor_type_nov_feb",
+      "caveat": "unit is a user-month; a returning user can appear in several months",
+      "rate_a_pct": 39.95,
+      "rate_b_pct": 28.5,
+      "diff_pp": 11.45,
+      "ci95_pp": [
+        11.11,
+        11.8
+      ],
+      "z": 66.3,
+      "p_value": "<1e-300",
+      "n_a": 117330,
+      "n_b": 198806,
+      "relative_lift_pct": 40.2
+    },
+    "m1_retention_best_vs_worst_cohort": {
+      "question": "Is the gap in month-1 retention between the best and worst cohort (Nov-Jan) real?",
+      "test": "two-proportion z-test",
+      "a": "2019-11",
+      "b": "2019-12",
+      "inputs": "sql/04_cohort_retention.sql#cohort_retention_matrix",
+      "rate_a_pct": 9.78,
+      "rate_b_pct": 8.52,
+      "diff_pp": 1.27,
+      "ci95_pp": [
+        0.74,
+        1.79
+      ],
+      "z": 4.66,
+      "p_value": 3.23e-06,
+      "n_a": 26761,
+      "n_b": 19702,
+      "relative_lift_pct": 14.9
+    },
+    "d30_retention_nov_vs_dec_cohort": {
+      "question": "Do Dec-2019 first-time customers repeat within 30 days less than Nov-2019 ones?",
+      "test": "two-proportion z-test",
+      "a": "2019-11",
+      "b": "2019-12",
+      "inputs": "sql/04_cohort_retention.sql#cohort_dn_retention",
+      "caveat": "the two 30-day windows fall in different calendar periods (seasonality not separable)",
+      "rate_a_pct": 14.68,
+      "rate_b_pct": 10.34,
+      "diff_pp": 4.34,
+      "ci95_pp": [
+        3.74,
+        4.94
+      ],
+      "z": 13.81,
+      "p_value": 2.18e-43,
+      "n_a": 26761,
+      "n_b": 19702,
+      "relative_lift_pct": 41.9
+    },
+    "order_value_repeat_vs_first": {
+      "question": "Are repeat orders different in value from first orders?",
+      "test": "Mann-Whitney U (distribution) + Welch t (mean)",
+      "inputs": "mart.fact_orders (data/processed/fact_orders.csv)",
+      "mean_repeat": 43.51,
+      "mean_first": 38.83,
+      "median_repeat": 34.09,
+      "median_first": 27.08,
+      "mean_diff": 4.68,
+      "mean_diff_ci95": [
+        4.21,
+        5.16
+      ],
+      "mannwhitney_p": 7.67e-261,
+      "welch_p": 1.48e-82,
+      "n_repeat": 47275,
+      "n_first": 110518
+    }
+  }
+}

@@ -1,0 +1,4 @@
+segment,customers,avg_first_order_value,d30_eligible,d30_retained,d30_repeat_pct
+1: bought within 1h of first visit,31489,30.77,24468,2050,8.38
+2: bought 1h-7d after first visit,25628,43.0,20243,2540,12.55
+3: bought 7d+ after first visit,15111,42.4,10213,1646,16.12

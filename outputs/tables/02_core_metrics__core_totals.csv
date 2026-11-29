@@ -1,0 +1,2 @@
+total_users,total_sessions,products_seen,total_customers,total_orders,total_items,total_revenue,aov,median_order_value,orders_per_customer,items_per_order,revenue_per_customer,repeat_customers,repeat_customer_rate_pct,user_to_customer_pct,active_customers_last_30d
+1639358,4536271,54566,110518,157793,1285983,6348267.7,40.23,29.15,1.428,8.15,57.44,24106,21.81,6.74,26551
